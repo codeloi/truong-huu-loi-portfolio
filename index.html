@@ -200,11 +200,28 @@ section.block>.wrap{transform-origin:50% 100%;transform:translate3d(0,calc(var(-
   box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 24px 50px -20px rgba(29,26,21,.7)}
 .case.more::before{background:radial-gradient(380px circle at var(--mx,28%) var(--my,0%),rgba(255,255,255,.22),rgba(255,255,255,0) 55%)}
 .case.more:hover{color:var(--paper)}
+.case.more{grid-column:span 12;flex-direction:row;align-items:center;gap:24px}
 .case.more .label{color:var(--accent-soft)}
 .case.more h3{color:var(--paper)}
 .case.more p{color:#d9cfbd}
 .case.more .arrow{display:inline-block;font:500 2.6rem/1 var(--head);color:var(--accent-soft);transition:transform .6s var(--spring)}
 .case.more:hover .arrow{transform:translate(8px,-8px) rotate(8deg)}
+
+/* Coursework */
+.work-grid .sub{grid-column:span 12;margin:0;color:var(--accent-dark)}
+.work-grid .sub:not(:first-child){margin-top:30px}
+.mini-links{display:flex;flex-wrap:wrap;gap:10px;margin:6px 0 0;padding:0;list-style:none}
+.mini-links a{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:999px;border:1px solid rgba(29,26,21,.3);background:rgba(255,255,255,.55);box-shadow:inset 0 1px 0 #fff;font:600 .78rem/1.2 var(--body);color:var(--ink);text-decoration:none;transition:background .35s var(--ease),color .35s var(--ease),transform .5s var(--spring)}
+.mini-links a span{display:inline-block;transition:transform .5s var(--spring)}
+.mini-links a:hover{background:var(--ink);color:var(--paper);transform:translateY(-2px)}
+.mini-links a:hover span{transform:translate(3px,-3px)}
+.case .mini-links+.tags{margin-top:auto}
+.case.compact{align-self:start}
+.case.final{grid-column:span 12;display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:clamp(22px,4vw,56px);align-items:center}
+.poster{margin:0;border-radius:20px;overflow:hidden;border:1px solid rgba(255,255,255,.9);box-shadow:0 0 0 1.5px var(--ink),0 26px 50px -22px rgba(92,56,30,.5);transform:rotate(-1.2deg);transition:transform .7s var(--spring)}
+.poster img{width:100%;height:auto;display:block}
+.case.final:hover .poster{transform:rotate(0) scale(1.02)}
+.poster-cap{margin:20px 4px 0;font-size:.82rem;color:var(--muted)}
 
 /* Toolkit: glass tiles whose items pop in one by one */
 #toolkit{padding-top:0}
@@ -346,6 +363,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px 28px;flex-wrap:
 
 /* ---------- Responsive ---------- */
 @media (max-width:900px){
+  .menu a{padding:13px 12px;letter-spacing:.12em}
+  .case.final{grid-template-columns:1fr}
+  .poster-wrap{max-width:340px}
   .js .reveal[data-from="left"]{transform:translate3d(-26px,24px,0) rotate(-.6deg)}
   .js .reveal[data-from="right"]{transform:translate3d(26px,24px,0) rotate(.6deg)}
   .js .reveal.in[data-from]{transform:none}
@@ -359,14 +379,17 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px 28px;flex-wrap:
   .kit{grid-template-columns:repeat(2,1fr)}
   .links{grid-template-columns:1fr}
 }
+@media (max-width:760px){
+  .pill{padding:6px;justify-content:center}
+  .wordmark{display:none}
+  .menu{width:100%;justify-content:space-between}
+}
 @media (max-width:560px){
   body{font-size:16px}
   html{scroll-padding-top:90px}
   .mast-top .label:last-child{display:none}
-  .pill{padding:6px;justify-content:center}
-  .wordmark{display:none}
-  .menu{width:100%;justify-content:space-between}
-  .menu a{font-size:.62rem;letter-spacing:.1em;padding:13px 10px}
+  .menu a{font-size:.58rem;letter-spacing:.06em;padding:12px 6px}
+  .case.more{flex-direction:column;align-items:flex-start}
   .portrait{width:min(100%,230px)}
   .arch{box-shadow:0 0 0 1.5px var(--ink),9px 10px 0 -2px var(--accent-soft),0 24px 40px -16px rgba(92,56,30,.45)}
   .badge{font-size:.6rem;padding:9px 10px;letter-spacing:.1em}
@@ -410,6 +433,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px 28px;flex-wrap:
         <a href="#about">About</a>
         <a href="#experience">Experience</a>
         <a href="#work">Work</a>
+        <a href="#coursework">Coursework</a>
         <a href="#contact">Contact</a>
       </nav>
     </div>
@@ -519,7 +543,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px 28px;flex-wrap:
     <div class="wrap">
       <div class="sec-head">
         <div><span class="label num">03 &mdash; Selected work</span><h2 id="work-h">Research <em>&amp; projects</em></h2></div>
-        <p>A research paper and a team project that show how I approach data and AI problems.</p>
+        <p>My research paper and the code behind this site. Course projects are in the next section.</p>
       </div>
       <div class="work-grid">
         <article class="case wide" data-from="scale">
@@ -532,18 +556,11 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px 28px;flex-wrap:
             <ul class="tags"><li>FOMC</li><li>VND</li><li>ML + NLP</li></ul>
           </div>
         </article>
-        <article class="case" data-from="left">
-          <span class="label">Team project &middot; Generative AI course</span>
-          <h3>DoodleMood</h3>
-          <p>A calm web space where a student doodles a feeling that is hard to put into words. The planned flow turns the doodle into an AI-generated image and asks one gentle, optional question. It is not therapy and not a diagnosis.</p>
-          <p class="role"><b>Status:</b> UX/UI prototype built by our team of three; the AI model is the next stage. <b>My part:</b> demo app UX/UI, report slides and poster.</p>
-          <ul class="tags"><li>UX/UI</li><li>Generative AI</li><li>Prototype</li></ul>
-        </article>
-        <a class="case more" data-from="right" href="https://github.com/codeloi" target="_blank" rel="noopener">
+        <a class="case more" data-from="scale" href="https://github.com/codeloi" target="_blank" rel="noopener">
           <div>
             <span class="label">More</span>
             <h3>See more on GitHub</h3>
-            <p>Code for this site and other coursework lives on my GitHub profile.</p>
+            <p>Code for this site and my other projects lives on my GitHub profile.</p>
           </div>
           <span class="arrow" aria-hidden="true">&nearr;</span>
         </a>
@@ -551,10 +568,57 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px 28px;flex-wrap:
     </div>
   </section>
 
+  <section class="block" id="coursework" aria-labelledby="course-h">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><span class="label num">04 &mdash; Coursework</span><h2 id="course-h">Generative AI <em>coursework</em></h2></div>
+        <p>T1151.A3454 Generative AI (生成式人工智慧), Chang Gung University, Fall 2026. My individual work first, then the team project.</p>
+      </div>
+      <div class="work-grid">
+        <h3 class="sub label">Individual work</h3>
+        <article class="case" data-from="left">
+          <span class="label">HW#1 &middot; Personal website</span>
+          <h3>This portfolio, built with generative AI</h3>
+          <p>I used generative AI as a planning and coding partner for this site. With it I wrote an AI interaction log of four key prompts and my own revisions, and a 300&ndash;500-word reflection on where AI helped and where human judgment was needed. The first version was redesigned in December 2026 into the current look.</p>
+          <ul class="mini-links">
+            <li><a href="https://github.com/codeloi/truong-huu-loi-portfolio" target="_blank" rel="noopener">Website source <span aria-hidden="true">&nearr;</span></a></li>
+            <li><a href="https://github.com/codeloi/truong-huu-loi-portfolio/blob/main/AI-INTERACTION-LOG.md" target="_blank" rel="noopener">AI interaction log (first version) <span aria-hidden="true">&nearr;</span></a></li>
+            <li><a href="https://github.com/codeloi/truong-huu-loi-portfolio/blob/main/reflection.pdf" target="_blank" rel="noopener">Reflection (PDF) <span aria-hidden="true">&nearr;</span></a></li>
+          </ul>
+          <ul class="tags"><li>HTML &amp; CSS</li><li>Prompting</li><li>Reflection</li></ul>
+        </article>
+        <article class="case compact" data-from="right">
+          <span class="label">Exercise 4 &middot; Computer vision</span>
+          <h3>Car detection with YOLO</h3>
+          <p>Trained a car object-detection model with Ultralytics YOLO in a Google Colab notebook. This was my first time training a YOLO model myself.</p>
+          <ul class="tags"><li>YOLO</li><li>Ultralytics</li><li>Google Colab</li><li>Object detection</li></ul>
+        </article>
+
+        <h3 class="sub label">Team project</h3>
+        <article class="case final" data-from="scale">
+          <div class="poster-wrap">
+            <figure class="poster"><img src="assets/DoodleMood-poster-preview.jpg" width="796" height="955" loading="lazy" alt="Preview of the Team 09 DoodleMood poster: the headline 'From messy to comfortable', a messy doodle turning into a calm landscape, and five steps called Draw, See, Redraw, Close and Return."></figure>
+            <p class="poster-cap">Team 09 poster (preview)</p>
+          </div>
+          <div>
+            <span class="label">Final project &middot; Team 09</span>
+            <h3>DoodleMood</h3>
+            <p>A calm web space for stressed university students. They doodle a feeling that is hard to put into words; the planned AI turns the doodle into an image they can reflect on and asks one gentle, optional question. It is not therapy and not a diagnosis.</p>
+            <p class="role"><b>Team:</b> Truong Huu Loi, Jonathan Tanuwijay, Luigi Thoriq Kholi. <b>Status:</b> UX/UI prototype built; AI image generation is the planned next stage. <b>My part:</b> demo app UX/UI, progress-report slides, poster and presentation script.</p>
+            <ul class="mini-links">
+              <li><a href="https://github.com/jonathantanuwijaya/DoodleMood" target="_blank" rel="noopener">Source code on GitHub <span aria-hidden="true">&nearr;</span></a></li>
+            </ul>
+            <ul class="tags"><li>UX/UI</li><li>Generative AI</li><li>Team project</li></ul>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
   <section class="block" id="toolkit" aria-labelledby="kit-h">
     <div class="wrap">
       <div class="sec-head">
-        <div><span class="label num">04 &mdash; Toolkit</span><h2 id="kit-h">What I <em>use</em></h2></div>
+        <div><span class="label num">05 &mdash; Toolkit</span><h2 id="kit-h">What I <em>use</em></h2></div>
         <p>The tools and methods I reach for most often.</p>
       </div>
       <div class="kit">
@@ -570,7 +634,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px 28px;flex-wrap:
     <span class="c-orb c1" aria-hidden="true"></span><span class="c-orb c2" aria-hidden="true"></span>
     <div class="wrap">
       <div class="sec-head">
-        <div><span class="label num">05 &mdash; Contact</span><h2 id="contact-h">Let's <em>talk</em></h2></div>
+        <div><span class="label num">06 &mdash; Contact</span><h2 id="contact-h">Let's <em>talk</em></h2></div>
         <p>I'm looking for data analyst roles in Taiwan, and I'm always open to a conversation about data, analytics or research.</p>
       </div>
       <a class="big-email" id="bigEmail" href="#contact">Email</a>
@@ -696,7 +760,7 @@ const CHAT_API = "https://loi-portfolio-chat.loitruong2612002.workers.dev";
   }
 
   /* 3. Directional, staggered reveals; the class is removed again once shown so hover stays snappy */
-  const targets = $$('.glance dl > div, .sec-head p, .sec-head .num, .about-copy, .row, .case, .kit > div, .big-email, .links, .loc');
+  const targets = $$('.glance dl > div, .sec-head p, .sec-head .num, .about-copy, .row, .work-grid .sub, .case, .kit > div, .big-email, .links, .loc');
   const groups = new Map();
   targets.forEach(el => {
     const k = el.parentElement; const i = groups.get(k) || 0; groups.set(k, i + 1);
@@ -954,7 +1018,12 @@ const CHAT_API = "https://loi-portfolio-chat.loitruong2612002.workers.dev";
     title:{en:'DoodleMood project',vi:'Dự án DoodleMood'},
     en:"**DoodleMood** is a team project (3 students) for the Generative AI course at CGU. A student doodles a feeling that is hard to put into words; the planned AI turns it into an image and asks one gentle, optional question. So far the team has built the **UX/UI prototype**. The AI model is planned, not built yet. It is not therapy and not a diagnosis.",
     vi:"**DoodleMood** là dự án nhóm (3 sinh viên) trong môn Generative AI tại CGU. Người dùng vẽ nguệch ngoạc một cảm xúc khó nói thành lời; AI (dự kiến) sẽ biến nét vẽ thành hình ảnh và đặt một câu hỏi nhẹ nhàng, không bắt buộc. Hiện nhóm đã làm xong **bản UX/UI**, phần mô hình AI mới ở giai đoạn dự kiến. Đây không phải trị liệu và không chẩn đoán.",
-    next:['research','skills','contact'] },
+    next:['coursework','research','contact'] },
+  { id:'coursework', tags:['coursework','course','generative ai course','generative ai class','hw1','hw 1','homework','assignment','assignments','exercise','exercise 4','yolo','car detection','school work','bai tap','mon hoc','bai tap ve nha'],
+    title:{en:'Generative AI coursework',vi:'Bài tập môn Generative AI'},
+    en:"For the **Generative AI course (T1151.A3454)** at CGU, Loi's work is: **HW#1**, this portfolio website with an AI interaction log and a short reflection ([source](https://github.com/codeloi/truong-huu-loi-portfolio)); **Exercise 4**, a car-detection model trained with Ultralytics YOLO in Google Colab; and the team project **DoodleMood** ([code](https://github.com/jonathantanuwijaya/DoodleMood)). Details are in the Coursework section of this page.",
+    vi:"Trong môn **Generative AI (T1151.A3454)** tại CGU, Lợi đã làm: **HW#1**, website portfolio này cùng nhật ký tương tác với AI và bài phản ánh ngắn ([mã nguồn](https://github.com/codeloi/truong-huu-loi-portfolio)); **Exercise 4**, mô hình nhận diện xe huấn luyện bằng Ultralytics YOLO trên Google Colab; và dự án nhóm **DoodleMood** ([mã nguồn](https://github.com/jonathantanuwijaya/DoodleMood)). Chi tiết ở mục Coursework của trang này.",
+    next:['doodlemood','research','contact'] },
   { id:'skills', tags:['skill','skills','tools','tool','tech stack','technology','ky nang','cong cu','biet gi','lam duoc gi voi du lieu','what can loi do'],
     title:{en:'Skills and tools',vi:'Kỹ năng và công cụ'},
     en:"**SQL / T-SQL**, **Python**, **ETL**, **Power BI**, **machine learning** and **NLP**, plus data-quality monitoring and KPI dashboards.",
