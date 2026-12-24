@@ -405,6 +405,44 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px 28px;flex-wrap:
   #contact{background:#fff;color:#000;box-shadow:none}
   #contact .sec-head h2,.big-email,.links a{color:#000}
 }
+
+/* Project viewer: poster and app side by side */
+.case.final{cursor:pointer}
+.poster-open{display:block;cursor:zoom-in}
+.poster:focus-within{outline:3px solid var(--accent);outline-offset:5px}
+.mini-links a.main{background:var(--ink);color:var(--paper);border-color:var(--ink);box-shadow:none}
+.mini-links a.main:hover{background:var(--accent-dark);border-color:var(--accent-dark)}
+html.pv-lock{overflow:hidden}
+.viewer{width:min(1240px,calc(100vw - 48px));max-width:none;height:min(900px,calc(100dvh - 48px));max-height:none;margin:auto;padding:0;border:1px solid rgba(255,255,255,.85);border-radius:28px;overflow:hidden;color:var(--ink);background:#fbf6ec;box-shadow:0 40px 90px -30px rgba(60,34,16,.6)}
+.viewer[open]{display:flex;flex-direction:column;animation:pvIn .5s cubic-bezier(.2,.8,.2,1)}
+.viewer::backdrop{background:rgba(48,30,18,.5);-webkit-backdrop-filter:blur(14px) saturate(1.3);backdrop-filter:blur(14px) saturate(1.3);animation:pvFade .4s ease}
+@keyframes pvIn{from{opacity:0;transform:translateY(28px) scale(.97)}}
+@keyframes pvFade{from{opacity:0}}
+.pv-bar{flex:none;display:flex;align-items:center;gap:16px;padding:12px 14px 12px 26px;border-bottom:1px solid rgba(29,26,21,.12)}
+.pv-bar h2{margin:0;font-size:1.45rem;line-height:1.2}
+.pv-tabs{display:none;gap:6px}
+.pv-tabs button{min-height:44px;padding:0 14px;border:1px solid rgba(29,26,21,.3);border-radius:999px;background:transparent;color:var(--ink);font:600 .8rem/1 var(--body);cursor:pointer}
+.pv-close{margin-left:auto;width:44px;height:44px;flex:none;border:0;border-radius:50%;background:var(--ink);color:var(--paper);font:400 1.6rem/1 var(--body);cursor:pointer;transition:background .25s}
+.pv-close:hover{background:var(--accent-dark)}
+.pv-body{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);overflow:hidden}
+.pv-body>section{overflow-y:auto;overscroll-behavior:contain;padding:24px 26px 32px}
+.pv-poster{background:#efe5d3}
+.pv-poster img{display:block;width:100%;height:auto;border-radius:10px;box-shadow:0 18px 40px -20px rgba(60,34,16,.6);cursor:zoom-in}
+.pv-lead{margin:8px 0 16px;font-family:var(--head);font-size:1.4rem;line-height:1.35}
+.pv-note{margin:14px 0 0;font-size:.88rem;line-height:1.55;color:#5d5243}
+.pv-project figure{margin:24px 0 0}
+.pv-project figure img{display:block;width:100%;height:auto;border-radius:14px;border:1px solid rgba(29,26,21,.14)}
+.pv-project figcaption{margin-top:8px;font-size:.9rem;line-height:1.5}
+@media (max-width:900px){
+  .viewer{width:100vw;height:100dvh;border:0;border-radius:0}
+  .pv-bar{padding:10px 12px 10px 18px;gap:10px}
+  .pv-bar h2{font-size:1.2rem}
+  .pv-tabs{display:flex}
+  .pv-body{display:block;overflow-y:auto;overscroll-behavior:contain}
+  .pv-body>section{overflow:visible;padding:18px 18px 28px}
+}
+@media (prefers-reduced-motion:reduce){.viewer[open],.viewer::backdrop{animation:none}}
+@media print{.viewer{display:none}}
 </style>
 </head>
 <body>
@@ -597,8 +635,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px 28px;flex-wrap:
         <h3 class="sub label">Team project</h3>
         <article class="case final" data-from="scale">
           <div class="poster-wrap">
-            <figure class="poster"><img src="assets/Team09-poster-preview.jpg" width="900" height="1274" loading="lazy" alt="Preview of the Team 09 DoodleMood poster: a messy doodle turned into a stormy sea, then a calm sunset after a slow redraw, with the design concept statement, a five-step storyboard, the annotated UX/UI and the app structure."></figure>
-            <p class="poster-cap">Team 09 poster (preview)</p>
+            <figure class="poster"><a class="poster-open" href="assets/Team09-poster-full.jpg" data-view-project aria-label="Open the DoodleMood poster and project"><img src="assets/Team09-poster-preview.jpg" width="900" height="1274" loading="lazy" alt="Team 09 DoodleMood poster: a messy doodle turned into a stormy sea, then a calm sunset after a slow redraw, with the design concept statement, a five-step storyboard, the annotated UX/UI and the app structure."></a></figure>
+            <p class="poster-cap">Click the poster to open it with the project</p>
           </div>
           <div>
             <span class="label">Final project &middot; Team 09</span>
@@ -606,6 +644,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px 28px;flex-wrap:
             <p>A calm web space for stressed university students. They doodle a feeling that is hard to put into words; the planned AI turns the doodle into an image they can reflect on and asks one gentle, optional question. It is not therapy and not a diagnosis.</p>
             <p class="role"><b>Team:</b> Truong Huu Loi, Jonathan Tanuwijay, Luigi Thoriq Kholi. <b>Status:</b> UX/UI prototype built; AI image generation is the planned next stage. <b>My part:</b> demo app UX/UI, progress-report slides, poster and presentation script.</p>
             <ul class="mini-links">
+              <li><a class="main" href="assets/Team09-poster-full.jpg" data-view-project>View poster &amp; project</a></li>
               <li><a href="https://github.com/jonathantanuwijaya/DoodleMood" target="_blank" rel="noopener">Source code on GitHub <span aria-hidden="true">&nearr;</span></a></li>
             </ul>
             <ul class="tags"><li>UX/UI</li><li>Generative AI</li><li>Team project</li></ul>
@@ -645,6 +684,65 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px 28px;flex-wrap:
 </main>
 
 <footer><div class="wrap"><span>&copy; 2026 Truong Huu Loi &middot; Built with curiosity and generative AI.</span><span>Last updated December 2026</span></div></footer>
+
+<dialog class="viewer" id="projectViewer" aria-labelledby="pv-h">
+  <div class="pv-bar">
+    <h2 id="pv-h">DoodleMood</h2>
+    <nav class="pv-tabs" aria-label="Poster and project"><button type="button" data-goto="pv-poster">Poster</button><button type="button" data-goto="pv-project">Project</button></nav>
+    <button type="button" class="pv-close" data-close aria-label="Close"><span aria-hidden="true">&times;</span></button>
+  </div>
+  <div class="pv-body">
+    <section class="pv-poster" id="pv-poster" aria-label="Poster">
+      <a href="assets/Team09-poster-full.jpg" target="_blank" rel="noopener"><img data-src="assets/Team09-poster-full.jpg" width="1800" height="2548" alt="Full Team 09 DoodleMood poster. How might we help stressed university students express feelings they can't put into words, by turning a quick doodle into an image they can reflect on? Storyboard: draw, see, redraw, close, return."></a>
+      <p class="pv-note"><a href="assets/Team09-poster-full.jpg" target="_blank" rel="noopener">Open the poster full size to zoom in <span aria-hidden="true">&nearr;</span></a></p>
+    </section>
+    <section class="pv-project" id="pv-project" aria-label="Project">
+      <span class="label">Final project &middot; Team 09</span>
+      <p class="pv-lead">Doodle a feeling that is hard to name, and see it as an image you can reflect on.</p>
+      <ul class="mini-links">
+        <li><a class="main" href="https://slackness-retaining-comprised.ngrok-free.dev/" target="_blank" rel="noopener">Try the live demo <span aria-hidden="true">&nearr;</span></a></li>
+        <li><a href="https://github.com/jonathantanuwijaya/DoodleMood" target="_blank" rel="noopener">Source code <span aria-hidden="true">&nearr;</span></a></li>
+      </ul>
+      <p class="pv-note">The demo runs from our own computer, so it opens only while we have it switched on. The screens below show the same app.</p>
+      <figure><img data-src="assets/doodlemood-home.jpg" width="1200" height="750" alt="DoodleMood home screen: Turn the feeling you can't explain into something you can see, with a Start with a doodle button."><figcaption><b>Home.</b> No account needed, and drawings stay on the device.</figcaption></figure>
+      <figure><img data-src="assets/doodlemood-canvas.jpg" width="1200" height="750" alt="DoodleMood canvas with purple, coral and green lines and a yellow circle, four colors, Save PNG and Create my image."><figcaption><b>Canvas.</b> Draw, pick one of four mood colors, save a PNG or tap &ldquo;Create my image&rdquo;. The AI image step is planned and not connected yet.</figcaption></figure>
+      <figure><img data-src="assets/doodlemood-guide.jpg" width="1200" height="750" alt="How DoodleMood works guide, explaining that the AI does not diagnose and that support is available."><figcaption><b>Gentle guide.</b> Explains that it is not a diagnosis and where to find support.</figcaption></figure>
+    </section>
+  </div>
+</dialog>
+<script>
+(() => {
+  const dlg = document.getElementById('projectViewer');
+  if (!dlg || !dlg.showModal) return;               // very old browsers: the links simply open the poster image
+  const body = dlg.querySelector('.pv-body');
+  let opener = null;
+  const open = (from) => {
+    opener = from;
+    dlg.querySelectorAll('img[data-src]').forEach(i => { i.src = i.dataset.src; i.removeAttribute('data-src'); });
+    document.documentElement.classList.add('pv-lock');
+    dlg.showModal(); body.scrollTop = 0;
+  };
+  const triggers = document.querySelectorAll('[data-view-project]');
+  triggers.forEach(a => a.addEventListener('click', (e) => {
+    if (e.button || e.metaKey || e.ctrlKey || e.shiftKey) return;
+    e.preventDefault(); open(a);
+  }));
+  const card = document.querySelector('.case.final');
+  if (card) card.addEventListener('click', (e) => {   // a click anywhere on the card opens it too
+    if (e.defaultPrevented || e.target.closest('a,button') || String(getSelection())) return;
+    open(card.querySelector('.mini-links [data-view-project]'));
+  });
+  dlg.addEventListener('click', (e) => {
+    if (e.target === dlg || e.target.closest('[data-close]')) { dlg.close(); return; }
+    const b = e.target.closest('[data-goto]');
+    if (b) document.getElementById(b.dataset.goto).scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  });
+  dlg.addEventListener('close', () => {
+    document.documentElement.classList.remove('pv-lock');
+    if (opener) opener.focus({ preventScroll: true });
+  });
+})();
+</script>
 
 <button class="chat-fab" id="chatFab" type="button" aria-label="Open chat assistant" aria-expanded="false" aria-controls="chatPanel">
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.5-4.6A8 8 0 1 1 21 12z"/><path d="M8.5 11.5h.01M12 11.5h.01M15.5 11.5h.01" stroke-width="2.6"/></svg>
