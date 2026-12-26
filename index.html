@@ -433,6 +433,8 @@ html.pv-lock{overflow:hidden}
 .pv-project figure{margin:24px 0 0}
 .pv-project figure img{display:block;width:100%;height:auto;border-radius:14px;border:1px solid rgba(29,26,21,.14)}
 .pv-project figcaption{margin-top:8px;font-size:.9rem;line-height:1.5}
+.pv-sub{margin:30px 0 6px;font-size:1.15rem;line-height:1.3}
+.pv-text{margin:0;font-size:.95rem;line-height:1.6}
 @media (max-width:900px){
   .viewer{width:100vw;height:100dvh;border:0;border-radius:0}
   .pv-bar{padding:10px 12px 10px 18px;gap:10px}
@@ -538,7 +540,7 @@ html.pv-lock{overflow:hidden}
           <div>
             <h3>M.S. in Artificial Intelligence</h3>
             <p class="org">Chang Gung University (CGU), Taiwan</p>
-            <p>International master's student. Coursework includes Generative AI, where my team built the DoodleMood prototype (see Work).</p>
+            <p>International master's student. Coursework includes Generative AI, where my team built DoodleMood, a doodle-to-image web app (see Coursework).</p>
           </div>
         </li>
         <li class="row">
@@ -641,13 +643,13 @@ html.pv-lock{overflow:hidden}
           <div>
             <span class="label">Final project &middot; Team 09</span>
             <h3>DoodleMood</h3>
-            <p>A calm web space for stressed university students. They doodle a feeling that is hard to put into words; the planned AI turns the doodle into an image they can reflect on and asks one gentle, optional question. It is not therapy and not a diagnosis.</p>
-            <p class="role"><b>Team:</b> Truong Huu Loi, Jonathan Tanuwijay, Luigi Thoriq Kholi. <b>Status:</b> UX/UI prototype built; AI image generation is the planned next stage. <b>My part:</b> demo app UX/UI, progress-report slides, poster and presentation script.</p>
+            <p>A calm web space for stressed university students. They doodle a feeling that is hard to put into words; generative AI turns the doodle into an image they can reflect on, and the app asks one gentle, optional question. It is not therapy and not a diagnosis.</p>
+            <p class="role"><b>Team:</b> Truong Huu Loi, Jonathan Tanuwijaya, Luigi Thoriq Kholis. <b>Status:</b> the full flow works, from doodle to AI image to one question; image accuracy and UI polish are being improved. <b>My part:</b> demo app UX/UI, progress-report slides, poster and presentation script.</p>
             <ul class="mini-links">
               <li><a class="main" href="assets/Team09-poster-full.jpg" data-view-project>View poster &amp; project</a></li>
               <li><a href="https://github.com/jonathantanuwijaya/DoodleMood" target="_blank" rel="noopener">Source code on GitHub <span aria-hidden="true">&nearr;</span></a></li>
             </ul>
-            <ul class="tags"><li>UX/UI</li><li>Generative AI</li><li>Team project</li></ul>
+            <ul class="tags"><li>UX/UI</li><li>Generative AI</li><li>SDXL</li><li>ControlNet</li><li>Team project</li></ul>
           </div>
         </article>
       </div>
@@ -701,12 +703,18 @@ html.pv-lock{overflow:hidden}
       <p class="pv-lead">Doodle a feeling that is hard to name, and see it as an image you can reflect on.</p>
       <ul class="mini-links">
         <li><a class="main" href="https://slackness-retaining-comprised.ngrok-free.dev/" target="_blank" rel="noopener">Try the live demo <span aria-hidden="true">&nearr;</span></a></li>
+        <li><a href="https://drive.google.com/file/d/1GXYX0ysOBiqY2mixEobTOq-L2LmMx_Uy/view" target="_blank" rel="noopener">Watch the demo video <span aria-hidden="true">&nearr;</span></a></li>
         <li><a href="https://github.com/jonathantanuwijaya/DoodleMood" target="_blank" rel="noopener">Source code <span aria-hidden="true">&nearr;</span></a></li>
       </ul>
-      <p class="pv-note">The demo runs from our own computer, so it opens only while we have it switched on. The screens below show the same app.</p>
-      <figure><img data-src="assets/doodlemood-home.jpg" width="1200" height="750" alt="DoodleMood home screen: Turn the feeling you can't explain into something you can see, with a Start with a doodle button."><figcaption><b>Home.</b> No account needed, and drawings stay on the device.</figcaption></figure>
-      <figure><img data-src="assets/doodlemood-canvas.jpg" width="1200" height="750" alt="DoodleMood canvas with purple, coral and green lines and a yellow circle, four colors, Save PNG and Create my image."><figcaption><b>Canvas.</b> Draw, pick one of four mood colors, save a PNG or tap &ldquo;Create my image&rdquo;. The AI image step is planned and not connected yet.</figcaption></figure>
+      <p class="pv-note">The demo runs from our own computer, so it opens only while we have it switched on. The video and the screens below show the same app.</p>
+      <figure><img data-src="assets/doodlemood-home.jpg" width="1200" height="750" alt="DoodleMood home screen: Turn the feeling you can't explain into something you can see, with a Start with a doodle button."><figcaption><b>Home.</b> No account needed.</figcaption></figure>
+      <figure><img data-src="assets/doodlemood-canvas.jpg" width="1200" height="750" alt="DoodleMood canvas with purple, coral and green lines and a yellow circle, four colors, Save PNG and Create my image."><figcaption><b>Canvas.</b> Draw, pick one of four mood colors, save a PNG or tap &ldquo;Create my image&rdquo;.</figcaption></figure>
+      <figure><img data-src="assets/doodlemood-result.jpg" width="883" height="885" alt="DoodleMood result screen: a coral doodle of a round fruit with a stem beside the AI image, which shows a round green leaf, then the question Where in the image would you like to be standing? with an optional note."><figcaption><b>AI image.</b> The doodle and the generated image side by side, one optional question and a private note. This one took 3.11 seconds. The outline matches, but our fruit became a leaf, so accuracy is what we are improving.</figcaption></figure>
       <figure><img data-src="assets/doodlemood-guide.jpg" width="1200" height="750" alt="How DoodleMood works guide, explaining that the AI does not diagnose and that support is available."><figcaption><b>Gentle guide.</b> Explains that it is not a diagnosis and where to find support.</figcaption></figure>
+      <h3 class="pv-sub">How the AI works</h3>
+      <p class="pv-text">The doodle becomes white lines on a black image. ControlNet Scribble uses those lines to guide Stable Diffusion XL, and the chosen style sets the look. It runs on our own computer with no paid AI service. The model reads the lines, not the feeling behind them.</p>
+      <h3 class="pv-sub">What comes next</h3>
+      <p class="pv-text">Poster feedback from our course reminded us that a calmer-looking image does not mean less stress. Only the person who drew it can say what it means. We plan short follow-up questions, personal context only with consent, and interviews with students.</p>
     </section>
   </div>
 </dialog>
@@ -1112,10 +1120,10 @@ const CHAT_API = "https://loi-portfolio-chat.loitruong2612002.workers.dev";
     title:{en:'Research paper',vi:'Bài nghiên cứu'},
     en:"**Exploring the Role of FOMC Decisions on VND Interest Rates and Exchange Rates**, written at Ho Chi Minh City University of Industry with co-author Nguyen Tran Quoc Bao. It uses machine learning and NLP. Ask me to explain FOMC, NLP or machine learning.",
     vi:"**Exploring the Role of FOMC Decisions on VND Interest Rates and Exchange Rates**, thực hiện tại Ho Chi Minh City University of Industry cùng đồng tác giả Nguyen Tran Quoc Bao. Bài dùng machine learning và NLP. Bạn có thể hỏi mình giải thích FOMC, NLP hay machine learning.", next:['doodlemood','fomc','nlp'] },
-  { id:'doodlemood', tags:['doodlemood','doodle','doodle mood','generative ai project','team project','prototype','ux','ui','stress','mood'],
+  { id:'doodlemood', tags:['doodlemood','doodle','doodle mood','generative ai project','team project','prototype','ux','ui','stress','mood','sdxl','controlnet','stable diffusion'],
     title:{en:'DoodleMood project',vi:'Dự án DoodleMood'},
-    en:"**DoodleMood** is a team project (3 students) for the Generative AI course at CGU. A student doodles a feeling that is hard to put into words; the planned AI turns it into an image and asks one gentle, optional question. So far the team has built the **UX/UI prototype**. The AI model is planned, not built yet. It is not therapy and not a diagnosis.",
-    vi:"**DoodleMood** là dự án nhóm (3 sinh viên) trong môn Generative AI tại CGU. Người dùng vẽ nguệch ngoạc một cảm xúc khó nói thành lời; AI (dự kiến) sẽ biến nét vẽ thành hình ảnh và đặt một câu hỏi nhẹ nhàng, không bắt buộc. Hiện nhóm đã làm xong **bản UX/UI**, phần mô hình AI mới ở giai đoạn dự kiến. Đây không phải trị liệu và không chẩn đoán.",
+    en:"**DoodleMood** is a team project (3 students) for the Generative AI course at CGU. A student doodles a feeling that is hard to put into words; generative AI (**SDXL** with **ControlNet Scribble**) turns it into an image, and the app asks one gentle, optional question. The full flow works today; the team is improving **image accuracy** and the **UI**. Next they plan follow-up questions and interviews with students. It is not therapy and not a diagnosis.",
+    vi:"**DoodleMood** là dự án nhóm (3 sinh viên) trong môn Generative AI tại CGU. Người dùng vẽ nguệch ngoạc một cảm xúc khó nói thành lời; AI tạo sinh (**SDXL** cùng **ControlNet Scribble**) biến nét vẽ thành hình ảnh, rồi ứng dụng đặt một câu hỏi nhẹ nhàng, không bắt buộc. Hiện toàn bộ quy trình đã chạy được; nhóm đang cải thiện **độ chính xác của ảnh** và **giao diện**. Bước tiếp theo là thêm câu hỏi gợi mở và phỏng vấn sinh viên. Đây không phải trị liệu và không chẩn đoán.",
     next:['coursework','research','contact'] },
   { id:'coursework', tags:['coursework','course','generative ai course','generative ai class','hw1','hw 1','homework','assignment','assignments','exercise','exercise 4','yolo','car detection','school work','bai tap','mon hoc','bai tap ve nha'],
     title:{en:'Generative AI coursework',vi:'Bài tập môn Generative AI'},
