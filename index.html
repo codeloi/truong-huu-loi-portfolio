@@ -11,6 +11,9 @@
 <meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23ffc928'/%3E%3Ccircle cx='16' cy='16' r='8' fill='%23fff' stroke='%2316163f' stroke-width='5'/%3E%3C/svg%3E">
 <script>
+/* the page opens in English, unless the link asks for another language (?lang=zh, ?lang=vi) or the visitor chose one before */
+(function(){var l=(/[?&]lang=(en|vi|zh)/.exec(location.search)||[])[1];if(!l)try{l=localStorage.getItem('lang')}catch(e){}
+if(l==='vi'||l==='zh'){window.LANG=l;var r=document.documentElement;r.classList.add('lang-wait');setTimeout(function(){r.classList.remove('lang-wait')},2500)}})();
 /* use the 3D story only when the browser can draw it and the visitor has not asked for less motion */
 try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserver'in window&&CSS.supports('height','1svh')&&document.createElement('canvas').getContext('webgl2')){document.documentElement.classList.add('is3d');[['modulepreload','assets/loi3d.js?v=3'],['preload','assets/loi.glb','fetch']].forEach(function(a){var l=document.createElement('link');l.rel=a[0];l.href=a[1];if(a[2]){l.as=a[2];l.crossOrigin='anonymous'}document.head.appendChild(l)})}}catch(e){}
 </script>
@@ -31,8 +34,11 @@ try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObs
 @font-face{font-family:"Barlow";font-weight:600;font-display:swap;src:url(assets/fonts/barlow-latin-600-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 @font-face{font-family:"Barlow";font-weight:800;font-display:swap;src:url(assets/fonts/barlow-latin-800-normal.woff2) format("woff2")}
 @font-face{font-family:"Barlow";font-weight:800;font-display:swap;src:url(assets/fonts/barlow-vietnamese-800-normal.woff2) format("woff2");unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB}
-@font-face{font-family:"Noto TC Name";font-weight:400;font-display:swap;src:url(assets/fonts/noto-sans-tc-regular.woff2) format("woff2");unicode-range:U+4E00-9FFF}
-@font-face{font-family:"Noto TC Name";font-weight:600 800;font-display:swap;src:url(assets/fonts/noto-sans-tc-bold.woff2) format("woff2");unicode-range:U+4E00-9FFF}
+@font-face{font-family:"Noto TC Page";font-weight:400;font-display:swap;src:url(assets/fonts/noto-tc-page-regular.woff2) format("woff2");unicode-range:U+3000-303F,U+4E00-9FFF,U+FF00-FFEF}
+@font-face{font-family:"Noto TC Page";font-weight:600 800;font-display:swap;src:url(assets/fonts/noto-tc-page-bold.woff2) format("woff2");unicode-range:U+3000-303F,U+4E00-9FFF,U+FF00-FFEF}
+@font-face{font-family:"Noto TC Big";font-weight:600 800;font-display:swap;src:url(assets/fonts/noto-tc-big-black.woff2) format("woff2");unicode-range:U+3000-303F,U+4E00-9FFF,U+FF00-FFEF}
+@font-face{font-family:"Noto TC Name";font-weight:400;font-display:swap;src:url(assets/fonts/noto-sans-tc-regular.woff2?v=2) format("woff2");unicode-range:U+4E00-9FFF}
+@font-face{font-family:"Noto TC Name";font-weight:600 800;font-display:swap;src:url(assets/fonts/noto-sans-tc-bold.woff2?v=2) format("woff2");unicode-range:U+4E00-9FFF}
 
 *,*::before,*::after{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:var(--bar);color-scheme:light;-webkit-text-size-adjust:100%}
@@ -64,7 +70,7 @@ ul,ol{list-style:none}
 /* plain version first: used without JavaScript, without 3D, or when motion is reduced */
 .fill,#loi,.hint{display:none}
 .scene{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr);gap:12px clamp(24px,5vw,72px);align-items:center;padding:clamp(36px,6vw,72px) max(var(--pad),calc((100vw - var(--max))/2));background:var(--bg)}
-.pair{font-weight:800;font-size:clamp(3.4rem,10vw,8rem);line-height:.9;letter-spacing:-.045em}
+.pair{font-weight:800;font-size:calc(clamp(3.4rem,10vw,8rem)*var(--lfs,1));line-height:.9;letter-spacing:-.045em}
 .scene .still{grid-column:2;grid-row:1/7;width:100%;max-width:380px;height:auto;justify-self:center}
 .sec .still{width:100%;height:100%;object-fit:contain;object-position:50% 100%}
 .card{max-width:25rem;padding:20px 22px 22px;border-radius:14px;background:#fff}
@@ -97,7 +103,7 @@ ul,ol{list-style:none}
 .is3d .scene.on{visibility:visible}
 .is3d .still{display:none}
 .is3d:not(.ready3d) .scene.on .still{display:block;position:absolute;z-index:2;top:0;left:50%;width:auto;max-width:none;height:100%;transform:translateX(-50%)}
-.is3d .pair{position:absolute;inset:0;z-index:1;font-size:calc(min(11.6vw,25svh,12rem)*var(--fs,1))}
+.is3d .pair{position:absolute;inset:0;z-index:1;font-size:calc(min(11.6vw,25svh,12rem)*var(--fs,1)*var(--lfs,1))}
 .is3d .pair span{position:absolute;top:13%;white-space:nowrap;opacity:var(--o,1);transform:translateX(calc(max(var(--d,0),0 - var(--d,0))*var(--x)))}
 .is3d .l{--x:-46vw;left:var(--edge)}
 .is3d .r{--x:46vw;right:var(--edge)}
@@ -324,7 +330,7 @@ html.pv-lock{overflow:hidden}
   .scene{grid-template-columns:1fr;padding-inline:var(--pad)}
   .scene .still{grid-column:1;grid-row:auto;max-width:300px}
   .is3d .scene{--col:calc(100vw - 2*var(--pad));--edge:var(--pad)}
-  .is3d .pair{font-size:min(15.4vw,13svh);text-align:center}
+  .is3d .pair{font-size:calc(min(15.4vw,13svh)*var(--lfs,1));text-align:center}
   .is3d .pair span{position:relative;top:auto;display:inline-block}
   .is3d .pair{top:clamp(10px,2.4svh,26px)}
   .is3d .l,.is3d .r{left:auto;right:auto}
@@ -415,6 +421,43 @@ html.pv-lock{overflow:hidden}
   .chat-log{padding-top:12px}
   .chat-foot{min-height:30px}
 }
+/* language: three buttons on a wide screen, one picker on a narrow one and in the chat */
+.lang-row{display:flex;gap:2px;padding:3px;border-radius:10px;background:var(--sky)}
+.lang-row button{min-height:38px;padding:0 12px;border:0;border-radius:8px;background:none;color:var(--ink);font:600 .97rem var(--font);white-space:nowrap;cursor:pointer}
+.lang-row button:hover{background:#fff}
+.lang-row button[aria-pressed="true"]{background:var(--sun)}
+.lang-pick{position:relative;flex:none;display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:44px;padding:0 10px;border-radius:10px;font-weight:600;font-size:1rem;white-space:nowrap}
+.lang-pick svg{width:12px;height:12px;flex:none}
+.lang-pick select{position:absolute;inset:0;width:100%;height:100%;opacity:0;font-size:16px;cursor:pointer}
+.lang-pick:focus-within{outline:3px solid var(--ink);outline-offset:1px}
+.bar .lang-pick{display:none;background:var(--sky)}
+.chat-actions .lang-pick{min-height:40px}
+.chat-actions .lang-pick:hover{background:rgba(255,255,255,.55)}
+.lang-wait body{visibility:hidden}
+/* Chinese needs no negative letter spacing and more room between lines */
+html[lang^="zh"]{--font:"Barlow","Noto TC Page","PingFang TC","Microsoft JhengHei","Noto Sans TC",system-ui,sans-serif;--lfs:.84;line-break:strict}
+html[lang="vi"]{--lfs:.8}
+html[lang^="zh"] .pair,html[lang^="zh"] .sec h2{font-family:"Barlow","Noto TC Big","Noto TC Page","PingFang TC","Microsoft JhengHei",sans-serif}
+html[lang^="zh"] :is(.pair,.sec h2,h3,.tagline,.say,.pv-lead,.chat-head strong,.menu a){letter-spacing:0}
+html[lang^="zh"] .sec h2{line-height:1.2}
+html[lang^="zh"] h3{line-height:1.35}
+html[lang^="zh"] .say{line-height:1.5;text-wrap:balance}
+html[lang^="zh"] :is(.copy p,.txt,.stop li,.case p,.thesis p,.intro,.pv-text,.card p){line-height:1.75}
+html[lang="vi"] .sec h2{line-height:1.12}
+.chat-log{font-family:"Barlow","PingFang TC","Microsoft JhengHei","Noto Sans TC",system-ui,sans-serif}
+@media (max-width:1180px){.bar .lang-row{display:none}.bar .lang-pick{display:inline-flex}}
+@media (max-width:900px){.bar .wrap{padding-inline:16px;gap:10px}.menu a{padding:0 8px;gap:6px}}
+@media (max-width:780px){.wordmark{display:none}.menu{flex:1;justify-content:space-between}}
+/* phone: the coloured stop sits above its name, so the language picker fits beside the menu */
+@media (max-width:640px){
+  .bar .wrap{padding-inline:6px 8px;gap:6px}
+  .menu{min-width:0}
+  .menu a{flex-direction:column;justify-content:center;gap:4px;min-height:48px;padding:0 5px;font-size:.84rem;line-height:1.1}
+  .menu a::before{display:block;width:11px;height:11px;border-width:3px}
+  .bar .lang-pick{min-width:54px;padding:0 7px;font-size:.95rem}
+}
+@media (max-width:379px){.bar .wrap{gap:4px;padding-inline:4px 6px}.menu a{padding:0 3px;font-size:.8rem}.bar .lang-pick{min-width:50px;padding:0 5px}}
+@media (max-width:345px){.menu a{padding:0 2px;font-size:.72rem}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
 @media print{.bar,.chat-fab,.chat-panel,.chat-shade,.skip,.viewer,.viewer,#loi{display:none!important}.sec,.scene,.facts,footer{background:#fff!important;color:#000!important}.say{color:#000}}
 </style>
@@ -433,6 +476,9 @@ html.pv-lock{overflow:hidden}
       <a href="#coursework" style="--c:#27b987">Coursework</a>
       <a href="#contact" style="--c:#f0b400">Contact</a>
     </nav>
+    <div class="lang-row" role="group" aria-label="Language"><button type="button" data-lang="en" lang="en" aria-pressed="true">English</button><button type="button" data-lang="vi" lang="vi" aria-pressed="false">Tiếng Việt</button><button type="button" data-lang="zh" lang="zh-Hant" aria-pressed="false">中文</button></div>
+    <div class="lang-pick"><span aria-hidden="true">EN</span><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4l4 4 4-4"/></svg>
+      <select aria-label="Language"><option value="en" lang="en">English</option><option value="vi" lang="vi">Tiếng Việt</option><option value="zh" lang="zh-Hant">中文（繁體）</option></select></div>
   </div>
 </header>
 
@@ -746,7 +792,8 @@ html.pv-lock{overflow:hidden}
     <img class="chat-face" id="chatFace" width="380" height="341" alt="">
     <div class="who"><strong id="chatTitle">mini loi</strong><small id="chatSub">AI guide to the real Loi</small></div>
     <div class="chat-actions">
-      <button type="button" id="chatLang" aria-label="Switch language">VI</button>
+      <div class="lang-pick"><span aria-hidden="true">EN</span><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4l4 4 4-4"/></svg>
+        <select aria-label="Language"><option value="en" lang="en">English</option><option value="vi" lang="vi">Tiếng Việt</option><option value="zh" lang="zh-Hant">中文（繁體）</option></select></div>
       <button type="button" id="chatClose" aria-label="Close chat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
     </div>
   </header>
@@ -794,6 +841,63 @@ const CHAT_API = "https://loi-portfolio-chat.loitruong2612002.workers.dev";
   }
 })();
 
+/* ---------- Language: the page is in English; Vietnamese and Chinese load only when chosen ---------- */
+const Lang = (function(){
+  const TAG = { en:'en', vi:'vi', zh:'zh-Hant' }, SHORT = { en:'EN', vi:'VI', zh:'中文' }, LABEL = { en:'Language', vi:'Ngôn ngữ', zh:'語言' };
+  const root = document.documentElement, books = {}, undo = [];
+  let now = 'en', turn = 0;
+  const tidy = (s) => s.replace(/\s+/g, ' ').trim();
+  function walk(el, book){
+    if (el.matches('.lang-row,.lang-pick,script,canvas')) return;
+    ['alt', 'aria-label'].forEach(a => { const v = el.getAttribute(a), t = v && book[tidy(v)]; if (t) { undo.push(() => el.setAttribute(a, v)); el.setAttribute(a, t); } });
+    const html = el.innerHTML, whole = book[tidy(html)];
+    if (whole) { undo.push(() => { el.innerHTML = html; }); el.innerHTML = whole; return; }
+    Array.from(el.childNodes).forEach(n => {
+      if (n.nodeType === 1) walk(n, book);
+      else if (n.nodeType === 3) { const v = n.nodeValue, t = book[tidy(v)]; if (t) { undo.push(() => { n.nodeValue = v; }); n.nodeValue = v.replace(v.trim(), () => t); } }
+    });
+  }
+  function write(code){
+    /* remember the first line being read, so the page can stay there although the text gets longer or shorter */
+    const line = window.scrollY > 0 && !document.getElementById('top').contains(document.elementFromPoint(innerWidth / 2, innerHeight / 2)) && Array.from(document.querySelectorAll('main .sec :is(h2,h3,p,li,figure,dt)')).find(x => x.getBoundingClientRect().top >= 60);
+    const was = line ? line.getBoundingClientRect().top : 0; root.style.overflowAnchor = 'none';
+    while (undo.length) undo.pop()();
+    if (code !== 'en') {
+      const book = books[code], title = document.title, meta = document.querySelector('meta[name="description"]'), about = meta.content;
+      undo.push(() => { document.title = title; meta.content = about; });
+      document.title = book[title] || title; meta.content = book[about] || about;
+      document.querySelectorAll('.skip,.bar,main,body>footer,#projectViewer').forEach(el => walk(el, book));
+    }
+    now = code; root.lang = TAG[code];
+    document.querySelectorAll('[data-lang]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === code)));
+    document.querySelectorAll('.lang-pick').forEach(p => { p.querySelector('span').textContent = SHORT[code]; const s = p.querySelector('select'); s.value = code; s.setAttribute('aria-label', LABEL[code]); });
+    document.querySelector('.lang-row').setAttribute('aria-label', LABEL[code]);
+    if (line) window.scrollBy({ top: line.getBoundingClientRect().top - was, behavior:'instant' });
+    requestAnimationFrame(() => { root.style.overflowAnchor = ''; });
+    document.dispatchEvent(new CustomEvent('lang', { detail: code }));
+  }
+  async function set(code, chosen){
+    if (!TAG[code]) code = 'en';
+    const mine = ++turn;
+    try {
+      if (code !== 'en' && !books[code]) {
+        const res = await fetch('assets/lang/' + code + '.json?v=1'); if (!res.ok) throw new Error('http ' + res.status);
+        books[code] = await res.json();
+      }
+      if (mine !== turn) return;
+      write(code);
+    } catch (e) { if (mine === turn) write(now); }                     /* no connection: keep the language that is showing */
+    root.classList.remove('lang-wait');
+    if (!chosen || now !== code) return;
+    try { localStorage.setItem('lang', code); } catch (e) {}
+    const u = new URL(location.href); if (code === 'en') u.searchParams.delete('lang'); else u.searchParams.set('lang', code);
+    history.replaceState(history.state, '', u);
+  }
+  document.addEventListener('click', (e) => { const b = e.target.closest('[data-lang]'); if (b) set(b.dataset.lang, true); });
+  document.addEventListener('change', (e) => { if (e.target.matches('.lang-pick select')) set(e.target.value, true); });
+  return { set, get now(){ return now; }, walk };
+})();
+
 /* ---------- Menu: mark the section you are reading ---------- */
 (function(){
   const links = Array.from(document.querySelectorAll('.menu a'));
@@ -816,41 +920,50 @@ const CHAT_API = "https://loi-portfolio-chat.loitruong2612002.workers.dev";
 (function(){
   const $ = (id) => document.getElementById(id);
   const fab = $('chatFab'), panel = $('chatPanel'), log = $('chatLog'), shade = $('chatShade'), face = $('chatFace');
-  const form = $('chatForm'), input = $('chatInput'), send = $('chatSend'), langBtn = $('chatLang'), closeBtn = $('chatClose'), resetBtn = $('chatReset');
+  const form = $('chatForm'), input = $('chatInput'), send = $('chatSend'), closeBtn = $('chatClose'), resetBtn = $('chatReset');
   if (!fab || !panel) return;
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const sheet = window.matchMedia('(max-width:640px)'), mouse = window.matchMedia('(pointer:fine)');
-  let lang = (navigator.language || 'en').toLowerCase().startsWith('vi') ? 'vi' : 'en';
+  let lang = Lang.now;                                                 /* the same language as the page */
   let opened = false, busy = false, talked = false, turn = 0;
   const API = (typeof CHAT_API === 'string' && /^https:\/\//.test(CHAT_API)) ? CHAT_API : '';
   const hist = [];
 
   const UI = {
-    en: { title:'mini loi', sub:'AI guide to the real Loi', subNotes:'Guide to the real Loi', ph:'Ask about Loi', tip:'Ask mini Loi', open:'Ask mini Loi, open the chat', close:'Close chat', send:'Send', reset:'Start over', toggle:'VI', switchLabel:'Chuyển sang tiếng Việt', thinking:'Mini Loi is thinking',
+    en: { title:'mini loi', sub:'AI guide to the real Loi', subNotes:'Guide to the real Loi', ph:'Ask about Loi', tip:'Ask mini Loi', open:'Ask mini Loi, open the chat', close:'Close chat', send:'Send', reset:'Start over', thinking:'Mini Loi is thinking',
           note:'AI can make mistakes.', noteNotes:'Answers come from prepared notes.', jump:(s) => 'See ' + s + ' on the page',
           hello:"Hi! I'm **mini Loi**. I can tell you about the real one. Pick a question, or type your own in English, Vietnamese or Chinese.",
           fallback:"I don't have that in my notes. I know about Loi's work, study, projects, tools and contact details, and I can explain data topics such as SQL, Python and Power BI.",
           offline:'The AI service did not answer, so this comes from my prepared notes.',
           down:"I can't reach the AI service right now, and my notes don't cover that. Try again in a minute, or email Loi at " + CONTACT.email + "." },
-    vi: { title:'mini lợi', sub:'AI giới thiệu về Lợi thật', subNotes:'Giới thiệu về Lợi thật', ph:'Hỏi về Lợi', tip:'Hỏi mini Lợi', open:'Hỏi mini Lợi, mở khung chat', close:'Đóng chat', send:'Gửi', reset:'Bắt đầu lại', toggle:'EN', switchLabel:'Switch to English', thinking:'Mini Lợi đang nghĩ',
+    vi: { title:'mini lợi', sub:'AI giới thiệu về Lợi thật', subNotes:'Giới thiệu về Lợi thật', ph:'Hỏi về Lợi', tip:'Hỏi mini Lợi', open:'Hỏi mini Lợi, mở khung chat', close:'Đóng chat', send:'Gửi', reset:'Bắt đầu lại', thinking:'Mini Lợi đang nghĩ',
           note:'AI có thể trả lời sai.', noteNotes:'Câu trả lời lấy từ ghi chú soạn sẵn.', jump:(s) => 'Xem mục ' + s + ' trên trang',
           hello:"Chào bạn! Mình là **mini Lợi**, mình kể cho bạn nghe về Lợi thật nhé. Chọn một câu hỏi, hoặc tự gõ bằng tiếng Việt, tiếng Anh hay tiếng Trung.",
           fallback:"Mình chưa có thông tin này trong ghi chú. Mình biết về công việc, học vấn, dự án, công cụ và cách liên hệ của Lợi, và giải thích được các chủ đề dữ liệu như SQL, Python, Power BI.",
           offline:'Dịch vụ AI không trả lời, nên phần này lấy từ ghi chú soạn sẵn.',
-          down:"Hiện mình không kết nối được dịch vụ AI, và ghi chú của mình chưa có phần này. Bạn thử lại sau một phút, hoặc gửi email cho Lợi: " + CONTACT.email + "." }
+          down:"Hiện mình không kết nối được dịch vụ AI, và ghi chú của mình chưa có phần này. Bạn thử lại sau một phút, hoặc gửi email cho Lợi: " + CONTACT.email + "." },
+    zh: { title:'迷你友利', sub:'AI 導覽員', subNotes:'網站導覽員', ph:'想了解友利的什麼？', tip:'問問迷你友利', open:'問問迷你友利，開啟聊天', close:'關閉聊天', send:'送出', reset:'重新開始', thinking:'迷你友利思考中',
+          note:'AI 可能會出錯。', noteNotes:'回答來自事先準備的資料。', jump:(s) => '在頁面上查看「' + s + '」',
+          hello:"您好！我是**迷你友利**，可以向您介紹真正的友利。請選一個問題，或直接用中文、英文、越南文提問。",
+          fallback:"我的資料裡沒有這一項。我可以介紹友利的工作、學歷、專案、工具與聯絡方式，也能說明 SQL、Python、Power BI 等資料主題。",
+          offline:'AI 服務沒有回應，以下內容來自事先準備的資料。',
+          down:"目前無法連上 AI 服務，我的資料裡也沒有這一項。請稍後再試，或寄信給友利：" + CONTACT.email + " 。" }
   };
   /* the first questions, one for each section in the menu */
   const START = [
-    { id:'who', en:'Who is Loi?', vi:'Lợi là ai?' },
-    { id:'exp', en:'Where has he worked?', vi:'Lợi đã làm việc ở đâu?' },
-    { id:'doodlemood', en:'What is DoodleMood?', vi:'DoodleMood là gì?' },
-    { id:'skills', en:'Which tools does he use?', vi:'Lợi dùng công cụ nào?' },
-    { id:'hire', en:'Is he open to work in Taiwan?', vi:'Lợi có tìm việc ở Đài Loan không?' }
+    { id:'who', en:'Who is Loi?', vi:'Lợi là ai?', zh:'友利是誰？' },
+    { id:'exp', en:'Where has he worked?', vi:'Lợi đã làm việc ở đâu?', zh:'他做過哪些工作？' },
+    { id:'doodlemood', en:'What is DoodleMood?', vi:'DoodleMood là gì?', zh:'DoodleMood 是什麼？' },
+    { id:'skills', en:'Which tools does he use?', vi:'Lợi dùng công cụ nào?', zh:'他會用哪些工具？' },
+    { id:'hire', en:'Is he open to work in Taiwan?', vi:'Lợi có tìm việc ở Đài Loan không?', zh:'他想在台灣工作嗎？' }
   ];
   /* where each topic lives on the page: section, its name, the colour it has in the menu */
   const COLOR = { about:'var(--blue)', experience:'#8b9bff', work:'var(--coral)', coursework:'#27b987', toolkit:'#27b987', contact:'#f0b400' };
-  const NAME = { about:'About', experience:'Experience', work:'Work', coursework:'Coursework', toolkit:'the tools list', contact:'Contact' };
-  const NAME_VI = { toolkit:'công cụ' };
+  const NAME = {
+    en: { about:'About', experience:'Experience', work:'Work', coursework:'Coursework', toolkit:'the tools list', contact:'Contact' },
+    vi: { about:'Giới thiệu', experience:'Kinh nghiệm', work:'Dự án', coursework:'Môn học', toolkit:'công cụ', contact:'Liên hệ' },
+    zh: { about:'關於', experience:'經歷', work:'作品', coursework:'課程', toolkit:'工具', contact:'聯絡' }
+  };
   const SECTION = { who:'about', name:'about', location:'about', exp:'experience', job:'experience', intern:'experience', edu:'experience', cv:'experience', research:'work', doodlemood:'work', coursework:'coursework', skills:'toolkit', contact:'contact', hire:'contact' };
 
   /* ---- helpers ---- */
@@ -884,20 +997,19 @@ const CHAT_API = "https://loi-portfolio-chat.loitruong2612002.workers.dev";
   const VI_CHARS = /[àáạảãâầấậẩẫăằắặẳẵèéẹẻẽêềếệểễìíịỉĩòóọỏõôồốộổỗơờớợởỡùúụủũưừứựửữỳýỵỷỹđ]/i;
   const VI_WORDS = ['toi','ban','gi','nao','nhu','lam','dau','hoc','khong','cua','nhung','sao','giup','kinh','nghiem','la','co','duoc','nhe','minh','cho','biet','hay','muon','xin','chao'];
   function detect(raw, tokens){
+    if (/[\u4e00-\u9fff]/.test(raw)) return 'zh';
     if (VI_CHARS.test(raw)) return 'vi';
     const hits = tokens.filter(t => VI_WORDS.indexOf(t) > -1).length;
-    return hits >= 1 && (hits >= 2 || tokens.length <= 4) ? 'vi' : 'en';
+    if (hits >= 1 && (hits >= 2 || tokens.length <= 4)) return 'vi';
+    return tokens.length < 3 ? lang : 'en';                            /* a bare term such as "SQL" keeps the language of the page */
   }
 
   /* ---- knowledge base ---- */
-  const contactAnswer = () => {
-    const c = CONTACT, a = [], b = [];
-    if (c.email)    { a.push('- Email: [' + c.email + '](mailto:' + c.email + ')'); }
-    if (c.phoneTaiwan)  { a.push('- Phone (Taiwan): [' + c.phoneTaiwan + '](tel:' + c.phoneTaiwan.replace(/\s+/g,'') + ')'); }
-    if (c.phoneVietnam) { a.push('- Phone (Vietnam): [' + c.phoneVietnam + '](tel:' + c.phoneVietnam.replace(/\s+/g,'') + ')'); }
-    if (c.linkedin) { a.push('- [LinkedIn](' + c.linkedin + ')'); }
-    if (c.github)   { a.push('- [GitHub](' + c.github + ')'); }
-    return a.join('\n');
+  const contactAnswer = (l, short) => {
+    const c = CONTACT, w = { en:['Email','Phone (Taiwan)','Phone (Vietnam)',': '], vi:['Email','Điện thoại (Đài Loan)','Điện thoại (Việt Nam)',': '], zh:['電子郵件','電話（台灣）','電話（越南）','：'] }[l];
+    const call = (n) => '[' + n + '](tel:' + n.replace(/\s+/g,'') + ')';
+    return [c.email && '- ' + w[0] + w[3] + '[' + c.email + '](mailto:' + c.email + ')', c.phoneTaiwan && '- ' + w[1] + w[3] + call(c.phoneTaiwan), !short && c.phoneVietnam && '- ' + w[2] + w[3] + call(c.phoneVietnam),
+      !short && c.linkedin && '- [LinkedIn](' + c.linkedin + ')', !short && c.github && '- [GitHub](' + c.github + ')'].filter(Boolean).join('\n');
   };
 
   const KB = [
@@ -943,7 +1055,7 @@ const CHAT_API = "https://loi-portfolio-chat.loitruong2612002.workers.dev";
   { id:'coursework', tags:['coursework','course','generative ai course','generative ai class','hw1','hw 1','homework','assignment','assignments','exercise','exercise 4','yolo','car detection','school work','bai tap','mon hoc','bai tap ve nha'],
     title:{en:'Generative AI coursework',vi:'Bài tập môn Generative AI'},
     en:"For the **Generative AI course (T1151.A3454)** at CGU, Loi's work is: **HW#1**, this portfolio website with an AI interaction log and a short reflection; **Exercise 4**, a car-detection model trained with Ultralytics YOLO in Google Colab; and the team project **DoodleMood**. Details are in the Coursework section of this page.",
-    vi:"Trong môn **Generative AI (T1151.A3454)** tại CGU, Lợi đã làm: **HW#1**, website portfolio này cùng nhật ký tương tác với AI và bài phản ánh ngắn; **Exercise 4**, mô hình nhận diện xe huấn luyện bằng Ultralytics YOLO trên Google Colab; và dự án nhóm **DoodleMood**. Chi tiết ở mục Coursework của trang này.",
+    vi:"Trong môn **Generative AI (T1151.A3454)** tại CGU, Lợi đã làm: **HW#1**, website portfolio này cùng nhật ký tương tác với AI và bài phản ánh ngắn; **Exercise 4**, mô hình nhận diện xe huấn luyện bằng Ultralytics YOLO trên Google Colab; và dự án nhóm **DoodleMood**. Chi tiết ở mục Môn học của trang này.",
     next:['doodlemood','research','contact'] },
   { id:'skills', tags:['skill','skills','tools','tool','tech stack','technology','ky nang','cong cu','biet gi','lam duoc gi voi du lieu','what can loi do'],
     title:{en:'Skills and tools',vi:'Kỹ năng và công cụ'},
@@ -951,12 +1063,12 @@ const CHAT_API = "https://loi-portfolio-chat.loitruong2612002.workers.dev";
     vi:"**SQL / T-SQL**, **Python**, **ETL**, **Power BI**, **machine learning** và **NLP**, cùng giám sát chất lượng dữ liệu và dashboard KPI.", next:['exp','research','hire'] },
   { id:'contact', tags:['contact','email','mail','phone','linkedin','github','lien he','so dien thoai','dien thoai','hop tac','work together','reach','sdt','gmail'],
     title:{en:'Contact',vi:'Liên hệ'},
-    en:() => "You can reach Loi here:\n" + contactAnswer(),
-    vi:() => "Bạn có thể liên hệ Lợi qua:\n" + contactAnswer(), next:['hire','cv','exp'] },
+    en:() => "You can reach Loi here:\n" + contactAnswer('en'),
+    vi:() => "Bạn có thể liên hệ Lợi qua:\n" + contactAnswer('vi'), next:['hire','cv','exp'] },
   { id:'hire', tags:['hire','hiring','recruiter','recruit','open to work','looking for work','looking for a job','looking for a role','job in taiwan','work in taiwan','available','availability','tuyen dung','tim viec','ung tuyen','co hoi viec lam'],
     title:{en:'Open to work?',vi:'Đang tìm việc?'},
-    en:() => "Yes. Loi is looking for a **data analyst role in Taiwan**. He is studying for a master's in Artificial Intelligence at CGU, so ask him about a start date and working hours.\n\n- Email: [" + CONTACT.email + "](mailto:" + CONTACT.email + ")\n- Phone (Taiwan): [" + CONTACT.phoneTaiwan + "](tel:" + CONTACT.phoneTaiwan.replace(/\s+/g,'') + ")",
-    vi:() => "Có. Lợi đang tìm vị trí **data analyst tại Đài Loan**. Lợi đang học thạc sĩ Trí tuệ nhân tạo tại CGU, nên bạn hỏi trực tiếp về ngày bắt đầu và giờ làm nhé.\n\n- Email: [" + CONTACT.email + "](mailto:" + CONTACT.email + ")\n- Điện thoại (Đài Loan): [" + CONTACT.phoneTaiwan + "](tel:" + CONTACT.phoneTaiwan.replace(/\s+/g,'') + ")", next:['skills','exp','cv'] },
+    en:() => "Yes. Loi is looking for a **data analyst role in Taiwan**. He is studying for a master's in Artificial Intelligence at CGU, so ask him about a start date and working hours.\n\n" + contactAnswer('en', true),
+    vi:() => "Có. Lợi đang tìm vị trí **data analyst tại Đài Loan**. Lợi đang học thạc sĩ Trí tuệ nhân tạo tại CGU, nên bạn hỏi trực tiếp về ngày bắt đầu và giờ làm nhé.\n\n" + contactAnswer('vi', true), next:['skills','exp','cv'] },
   { id:'location', tags:['where is loi','where does loi live','where is he based','location','based','city','address','o dau','thu duc','ho chi minh','dia chi','sai gon'],
     title:{en:'Location',vi:'Nơi ở'},
     en:"Loi is currently based in **Taiwan**, where he studies at CGU. He previously worked in **Ho Chi Minh City**, Vietnam.",
@@ -1068,7 +1180,46 @@ const CHAT_API = "https://loi-portfolio-chat.loitruong2612002.workers.dev";
     next:['site','roadmap'] }
   ];
 
-  KB.forEach(e => { e._tags = e.tags.map(norm); });
+  /* the same notes in Traditional Chinese: title, answer (none: the AI explains that topic), words that find it */
+  const ZH = {
+    greet: ["打招呼", "您好！想了解友利的什麼，或是想聊聊資料相關的主題呢？", ["你好", "您好", "哈囉", "早安"]],
+    who: ["友利是誰？", "**張友利（Truong Huu Loi）**是資料分析師，目前住在台灣。他用 SQL、Python 與 BI 工具建立更清楚的報表與更穩定的資料管線，同時就讀長庚大學人工智慧碩士班。", ["友利是誰", "他是誰", "介紹友利", "介紹一下", "自我介紹", "簡介"]],
+    name: ["姓名", "英文名：**Truong Huu Loi**\n中文名：**張友利**", ["姓名", "名字", "怎麼稱呼", "英文名", "中文名"]],
+    exp: ["工作經歷", "**流程資料分析師（Process Data Analyst）**，JAPFA Comfeed Vietnam（2025 年 2 月至今）\n**資料工程實習生（Data Engineer Intern）**，ESTEC Vietnam（2024 年 8 月至 11 月）\n\n想了解任一份工作的細節，都可以再問我。", ["經歷", "經驗", "工作過", "做過哪些工作", "資歷", "背景"]],
+    job: ["JAPFA 的工作", "友利自 **2025 年 2 月**起在 **JAPFA Comfeed Vietnam 擔任流程資料分析師**，工作內容包括：\n- 分析流程紀錄\n- 監控資料品質\n- 以 SQL 與 Python 製作報表\n- 預測趨勢\n- 提出營運改善建議", ["現在的工作", "目前的工作", "現職", "在哪裡工作", "在哪工作", "哪裡上班"]],
+    intern: ["ESTEC 實習", "**ESTEC Vietnam 資料工程實習生**（2024 年 8 月至 11 月）：撰寫 T-SQL、建立 ETL 流程、以 SQL 與 Power BI 建立資料模型，並製作 KPI 儀表板。", ["實習"]],
+    edu: ["學歷", "**資料科學學士**（2020 年至 2025 年），胡志明市工業大學，GPA **3.11 / 4.0**。畢業論文以機器學習與自然語言處理，研究聯準會（FOMC）決策與越南盾利率、匯率的關係。\n\n友利目前是**長庚大學（CGU）人工智慧碩士班**的國際學生。", ["學歷", "學校", "大學", "讀書", "念書", "唸書", "碩士", "科系", "主修", "畢業", "成績"]],
+    research: ["研究論文", "**Exploring the Role of FOMC Decisions on VND Interest Rates and Exchange Rates**，在胡志明市工業大學完成，共同作者為 Nguyen Tran Quoc Bao，使用機器學習與自然語言處理。", ["論文", "研究", "專案", "作品"]],
+    doodlemood: ["DoodleMood 專題", "**DoodleMood** 是長庚大學「生成式人工智慧」課程的三人小組專題。使用者隨手畫下難以言喻的感受，生成式 AI（**SDXL** 與 **ControlNet Scribble**）把塗鴉變成圖像，應用程式再提出一個溫和、可略過的問題。\n\n完整流程已可運作，小組正在提升**圖像準確度**並優化**介面**。這不是心理治療，也不提供診斷。", ["塗鴉", "小組專題", "期末專題", "專題"]],
+    coursework: ["生成式 AI 課程", "在長庚大學的**生成式人工智慧課程（T1151.A3454）**，友利完成了：\n- **HW#1**：這個作品集網站，附 AI 互動紀錄與簡短反思\n- **練習 4**：在 Google Colab 用 Ultralytics YOLO 訓練汽車偵測模型\n- 小組專題 **DoodleMood**", ["課程", "作業", "練習", "修課"]],
+    skills: ["技能與工具", "**SQL / T-SQL**、**Python**、**ETL**、**Power BI**、**機器學習**與**自然語言處理**，以及資料品質監控與 KPI 儀表板。", ["技能", "工具", "會什麼", "擅長", "專長", "能力"]],
+    contact: ["聯絡方式", () => "您可以透過以下方式聯絡友利：\n" + contactAnswer('zh'), ["聯絡", "聯繫", "電話", "信箱", "電子郵件", "手機"]],
+    hire: ["在找工作嗎？", () => "是的，友利正在**台灣尋找資料分析師**的工作。他目前就讀長庚大學人工智慧碩士班，可到職日期與工作時間請直接與他確認。\n\n" + contactAnswer('zh', true), ["想在台灣工作", "找工作", "求職", "應徵", "錄用", "徵才", "招募", "面試", "到職", "職缺", "缺人"]],
+    location: ["所在地", "友利目前住在**台灣**，就讀長庚大學。之前在越南**胡志明市**工作。", ["住在哪", "住哪", "在哪裡", "地點", "所在地", "哪裡人"]],
+    cv: ["履歷", "這個網站沒有可下載的履歷。上方的經歷區列出工作與學歷，LinkedIn 上有更多資訊。如需履歷，請透過聯絡方式向友利索取。", ["履歷", "簡歷"]],
+    site: ["這個網站怎麼做的", "這是一個放在 GitHub Pages 上的靜態網頁（HTML、CSS、JavaScript），3D 友利由瀏覽器以 Three.js 即時繪製。網站與生成式 AI 一起設計與修改，內容由友利檢查並修正。本頁不提供原始碼。", ["網站怎麼", "這個網站", "原始碼", "程式碼"]],
+    bot: ["迷你友利是誰？", "我是**迷你友利**，這個網站的 AI 導覽，不是友利本人。我依據他的資料回答問題，也能說明 SQL、Python 等資料主題。我可能會出錯，重要的事請直接向友利確認。", ["你是誰", "您是誰", "你是機器人", "你是真人", "迷你友利"]],
+    private: ["私人問題", "我只分享這個網站上已公開的資訊。較私人的問題，請直接聯絡友利。", ["薪水", "薪資", "年齡", "幾歲", "結婚", "女朋友", "宗教", "政治"]],
+    help: ["可以問什麼？", "您可以問我：\n- **友利**：經歷、學歷、研究、技能、聯絡方式\n- **資料主題**：SQL、Python、ETL、Power BI、資料品質、統計、機器學習、自然語言處理、生成式 AI", ["可以問什麼", "你會什麼", "你能做什麼", "怎麼用", "說明"]],
+    thanks: ["謝謝", "不客氣！還想了解友利的什麼，都可以再問我。", ["謝謝", "感謝"]],
+    bye: ["再見", "再見！感謝您造訪友利的作品集。", ["再見", "掰掰", "拜拜"]],
+    sql: ["SQL 基礎", null, []],
+    sql_join: ["SQL JOIN", null, []],
+    sql_window: ["SQL 視窗函數", null, ["視窗函數"]],
+    python: ["用 Python 處理資料", null, []],
+    etl: ["ETL 與資料管線", null, ["資料管線"]],
+    powerbi: ["Power BI 與儀表板", null, ["儀表板"]],
+    dq: ["資料品質", null, ["資料品質"]],
+    stats: ["統計重點", null, ["統計"]],
+    ml: ["機器學習基礎", null, ["機器學習"]],
+    nlp: ["自然語言處理基礎", null, ["自然語言"]],
+    genai: ["生成式 AI", null, ["生成式"]],
+    fomc: ["FOMC 與越南盾", null, ["聯準會", "越南盾"]],
+    roadmap: ["資料分析師學習路線", null, ["學習路線"]],
+    study: ["學習方法", null, ["學習方法"]],
+    git: ["Git 與 GitHub Pages", null, []]
+  };
+  KB.forEach(e => { e._tags = e.tags.map(norm); const z = ZH[e.id]; if (z) { e.title.zh = z[0]; if (z[1]) e.zh = z[1]; e._zh = z[2]; } });
   const byId = {}; KB.forEach(e => byId[e.id] = e);
 
   function match(raw){
@@ -1082,6 +1233,7 @@ const CHAT_API = "https://loi-portfolio-chat.loitruong2612002.workers.dev";
         else if (tokens.indexOf(t) > -1) s += 2;
         else if (t.length >= 5 && tokens.some(k => k.length >= t.length && k.indexOf(t) === 0)) s += 1.5;
       });
+      (e._zh || []).forEach(t => { if (raw.indexOf(t) > -1) s += 1 + t.length; });
       if (s > bestScore) { bestScore = s; best = e; }
     });
     return bestScore >= 2 ? best : null;
@@ -1114,7 +1266,7 @@ const CHAT_API = "https://loi-portfolio-chat.loitruong2612002.workers.dev";
   function jump(d, id, l){                                             /* link from an answer to its section on the page */
     const sec = SECTION[id], el = sec && document.getElementById(sec); if (!el) return;
     const b = document.createElement('button'); b.type = 'button'; b.className = 'jump';
-    b.textContent = UI[l].jump((l === 'vi' && NAME_VI[sec]) || NAME[sec]);
+    b.textContent = UI[l].jump(NAME[l][sec]);
     b.addEventListener('click', () => { if (sheet.matches) closeChat(); el.scrollIntoView({ block:'start', behavior: reduce ? 'auto' : 'smooth' }); });
     d.appendChild(b);
   }
@@ -1130,10 +1282,9 @@ const CHAT_API = "https://loi-portfolio-chat.loitruong2612002.workers.dev";
     $('chatTitle').textContent = u.title; $('chatSub').textContent = API ? u.sub : u.subNotes; $('chatNote').textContent = API ? u.note : u.noteNotes;
     $('chatTip').textContent = u.tip; input.placeholder = u.ph; resetBtn.textContent = u.reset;
     closeBtn.setAttribute('aria-label', u.close); fab.setAttribute('aria-label', u.open); send.setAttribute('aria-label', u.send);
-    langBtn.textContent = u.toggle; langBtn.setAttribute('aria-label', u.switchLabel);
-    panel.lang = lang;
+    panel.lang = { en:'en', vi:'vi', zh:'zh-Hant' }[lang];
   }
-  function entryText(e, l){ const v = e[l]; return typeof v === 'function' ? v() : v; }
+  function entryText(e, l){ const v = e[l] || e.en; return typeof v === 'function' ? v() : v; }
 
   /* show the question and the thinking balls; returns a function that puts the answer in their place */
   function pose(question, l){
@@ -1154,6 +1305,7 @@ const CHAT_API = "https://loi-portfolio-chat.loitruong2612002.workers.dev";
 
   function answer(entry, question, l){                                 /* from the prepared notes, at once */
     if (busy) return;
+    if (entry && !entry[l] && API) { askAI(question, l, entry); return; }
     const done = pose(question, l), text = entry ? entryText(entry, l) : UI[l].fallback;
     setTimeout(() => { if (entry) remember(question, text); done(text, '', entry, entry ? 'yay' : 'oops'); }, reduce ? 0 : 420);
   }
@@ -1161,7 +1313,6 @@ const CHAT_API = "https://loi-portfolio-chat.loitruong2612002.workers.dev";
   function ask(raw){
     const text = raw.trim().slice(0, 300); if (!text || busy) return false;
     const l = detect(text, norm(text).split(' '));
-    if (l !== lang) { lang = l; applyLang(); }
     if (API) askAI(text, l); else answer(match(text), text, l);
     return true;
   }
@@ -1169,7 +1320,7 @@ const CHAT_API = "https://loi-portfolio-chat.loitruong2612002.workers.dev";
   /* The AI server keeps its own, older notes about Loi. Send the current ones with each question. It reads only the first few hundred characters of a message, so notes stay short. */
   const ABOUT = ['who','name','exp','job','intern','edu','research','doodlemood','coursework','skills','contact','hire','location','cv','site','bot'];
   function notesFor(text, l){
-    const say = /[\u4e00-\u9fff]/.test(text) ? 'Traditional Chinese' : l === 'vi' ? 'Vietnamese' : 'English';
+    const say = { en:'English', vi:'Vietnamese', zh:'Traditional Chinese as used in Taiwan' }[l];
     const out = ['[Notes from Loi, newer than any other notes you have. You are mini Loi, the AI guide on his website, not Loi himself. Phone in Taiwan: ' + CONTACT.phoneTaiwan + '. Phone in Vietnam: ' + CONTACT.phoneVietnam +
       '. The source code of this website is not shared. DoodleMood is a student team project in the Generative AI course at CGU. Answer in ' + say + ', in a few short sentences.]'];
     const e = match(text);
@@ -1181,8 +1332,8 @@ const CHAT_API = "https://loi-portfolio-chat.loitruong2612002.workers.dev";
     return out.reduce((a, n) => a.concat([{ role:'user', content:n }, { role:'assistant', content:'OK.' }]), []);
   }
 
-  async function askAI(text, l){
-    const done = pose(text, l), e = match(text), about = e && ABOUT.indexOf(e.id) > -1;
+  async function askAI(text, l, entry){
+    const done = pose(text, l), e = entry || match(text), about = e && ABOUT.indexOf(e.id) > -1;
     const ctrl = new AbortController(), timer = setTimeout(() => ctrl.abort(), 25000);
     try {
       const msgs = hist.slice(-4).concat(notesFor(text, l), [{ role:'user', content:text }]);
@@ -1223,9 +1374,11 @@ const CHAT_API = "https://loi-portfolio-chat.loitruong2612002.workers.dev";
   closeBtn.addEventListener('click', closeChat); shade.addEventListener('click', closeChat); resetBtn.addEventListener('click', () => { welcome(); if (mouse.matches) input.focus(); });
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !panel.hidden) closeChat(); });
   form.addEventListener('submit', (e) => { e.preventDefault(); if (ask(input.value)) { input.value = ''; if (!mouse.matches) input.blur(); } });
-  langBtn.addEventListener('click', () => { lang = lang === 'en' ? 'vi' : 'en'; applyLang(); if (!talked) welcome(); });
+  document.addEventListener('lang', (e) => { lang = e.detail; applyLang(); if (opened && !talked) welcome(); });
   applyLang();
 })();
+
+if (window.LANG) Lang.set(window.LANG);
 </script>
 <script type="module" src="assets/loi3d.js?v=3"></script>
 </body>
