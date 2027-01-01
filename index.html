@@ -12,7 +12,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23ffc928'/%3E%3Ccircle cx='16' cy='16' r='8' fill='%23fff' stroke='%2316163f' stroke-width='5'/%3E%3C/svg%3E">
 <script>
 /* use the 3D story only when the browser can draw it and the visitor has not asked for less motion */
-try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserver'in window&&CSS.supports('height','1svh')&&document.createElement('canvas').getContext('webgl2')){document.documentElement.classList.add('is3d');[['modulepreload','assets/loi3d.js?v=2'],['preload','assets/loi.glb','fetch']].forEach(function(a){var l=document.createElement('link');l.rel=a[0];l.href=a[1];if(a[2]){l.as=a[2];l.crossOrigin='anonymous'}document.head.appendChild(l)})}}catch(e){}
+try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserver'in window&&CSS.supports('height','1svh')&&document.createElement('canvas').getContext('webgl2')){document.documentElement.classList.add('is3d');[['modulepreload','assets/loi3d.js?v=3'],['preload','assets/loi.glb','fetch']].forEach(function(a){var l=document.createElement('link');l.rel=a[0];l.href=a[1];if(a[2]){l.as=a[2];l.crossOrigin='anonymous'}document.head.appendChild(l)})}}catch(e){}
 </script>
 <style>
 /* Each section is a "line" with its own colour, like a transit map. Change the colours here. */
@@ -1109,6 +1109,6 @@ const CHAT_API = "https://loi-portfolio-chat.loitruong2612002.workers.dev";
   applyLang();
 })();
 </script>
-<script type="module" src="assets/loi3d.js?v=2"></script>
+<script type="module" src="assets/loi3d.js?v=3"></script>
 </body>
 </html>
