@@ -148,7 +148,7 @@ h3{font-weight:800;letter-spacing:-.015em;line-height:1.15;font-size:1.6rem}
 /* Contact */
 #contact{background:var(--sun)}
 .big-email{display:inline-block;margin-top:clamp(24px,4vw,44px);font-weight:800;font-size:clamp(1.65rem,6vw,4.4rem);line-height:1.1;letter-spacing:-.035em;overflow-wrap:anywhere;text-decoration-thickness:.06em}
-.links{display:grid;grid-template-columns:repeat(4,auto);justify-content:space-between;gap:20px 32px;margin-top:clamp(28px,4vw,44px)}
+.links{display:grid;grid-template-columns:repeat(5,auto);justify-content:space-between;gap:20px 32px;margin-top:clamp(28px,4vw,44px)}
 .links a{display:block;min-height:44px;font-weight:600;font-size:1.2rem}
 .links span{display:block;font-size:1rem}
 footer{background:var(--ink);color:#fff;font-size:1rem}
@@ -557,7 +557,8 @@ html.pv-lock{overflow:hidden}
 /* Fill in your real contact details here. Empty values are hidden automatically. */
 const CONTACT = {
   email: "loitruong266@gmail.com",
-  phone: "+84 778 103 692",
+  phoneTaiwan: "+886 965 486 214",
+  phoneVietnam: "+84 778 103 692",
   linkedin: "https://www.linkedin.com/in/truonghuuloiforwork/",
   github: "https://github.com/codeloi",
   source: "https://github.com/codeloi/truong-huu-loi-portfolio"
@@ -568,7 +569,8 @@ const CHAT_API = "https://loi-portfolio-chat.loitruong2612002.workers.dev";
 (function(){
   const tail = (u) => u.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '');
   const items = [
-    CONTACT.phone && ['Phone', 'tel:' + CONTACT.phone.replace(/\s+/g,''), CONTACT.phone],
+    CONTACT.phoneTaiwan && ['Phone (Taiwan)', 'tel:' + CONTACT.phoneTaiwan.replace(/\s+/g,''), CONTACT.phoneTaiwan.replace('+886 ', '0')],
+    CONTACT.phoneVietnam && ['Phone (Vietnam)', 'tel:' + CONTACT.phoneVietnam.replace(/\s+/g,''), CONTACT.phoneVietnam],
     CONTACT.linkedin && ['LinkedIn', CONTACT.linkedin, tail(CONTACT.linkedin).replace('linkedin.com/in/', '')],
     CONTACT.github && ['GitHub', CONTACT.github, tail(CONTACT.github).replace('github.com/', '')],
     CONTACT.source && ['This website', CONTACT.source, 'Source code']
@@ -718,7 +720,8 @@ const CHAT_API = "https://loi-portfolio-chat.loitruong2612002.workers.dev";
   const contactAnswer = () => {
     const c = CONTACT, a = [], b = [];
     if (c.email)    { a.push('- Email: [' + c.email + '](mailto:' + c.email + ')'); }
-    if (c.phone)    { a.push('- Phone: [' + c.phone + '](tel:' + c.phone.replace(/\s+/g,'') + ')'); }
+    if (c.phoneTaiwan)  { a.push('- Phone (Taiwan): [' + c.phoneTaiwan + '](tel:' + c.phoneTaiwan.replace(/\s+/g,'') + ')'); }
+    if (c.phoneVietnam) { a.push('- Phone (Vietnam): [' + c.phoneVietnam + '](tel:' + c.phoneVietnam.replace(/\s+/g,'') + ')'); }
     if (c.linkedin) { a.push('- [LinkedIn](' + c.linkedin + ')'); }
     if (c.github)   { a.push('- [GitHub](' + c.github + ')'); }
     return a.join('\n');
