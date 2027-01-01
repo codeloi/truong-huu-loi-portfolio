@@ -110,7 +110,7 @@ ul,ol{list-style:none}
 .is3d .sticker{top:calc(13% + min(11.6vw,25svh,12rem) + 34px);right:calc(var(--edge) + var(--col)*.16);width:min(232px,33svh);transform:rotate(calc(7deg + var(--d,0)*70deg)) scale(calc(.4 + .6*var(--o,1)))}
 .is3d .flip .sticker{right:auto;left:calc(var(--edge) + var(--col)*.14);transform:rotate(calc(-7deg + var(--d,0)*-70deg)) scale(calc(.4 + .6*var(--o,1)))}
 .is3d .card.pic img{max-height:17svh;object-fit:cover}
-.is3d .hint{display:flex;align-items:center;gap:10px;position:absolute;z-index:3;left:50%;bottom:14px;transform:translateX(-50%);font-weight:600;font-size:1rem;opacity:var(--o,1)}
+.is3d .hint{display:flex;align-items:center;gap:10px;position:absolute;z-index:3;left:50%;bottom:14px;transform:translateX(-50%);font-weight:600;font-size:1rem;opacity:calc(1 - var(--d,0)*30)}
 .hint i{width:12px;height:12px;border-radius:50%;background:var(--coral);animation:drop 1.5s ease-in-out infinite}
 @keyframes drop{0%,100%{transform:translateY(-5px)}50%{transform:translateY(6px)}}
 
@@ -297,6 +297,7 @@ html.pv-lock{overflow:hidden}
   .links{gap:20px 20px!important}
   .is3d .card.plain{display:contents}
   .is3d .card.plain>*{position:absolute;z-index:3;margin:0!important;opacity:var(--o,1);transform:translateY(calc(var(--d,0)*-34vh))}
+  .is3d .card.plain>.tagline{transform:none;opacity:calc(1 - max(var(--d,0),0 - var(--d,0))*14)}
   .is3d .card.plain .tagline{top:calc(min(15.4vw,13svh) + clamp(14px,3svh,32px));left:16px;right:16px;text-align:center}
   .is3d .card.plain .lead{bottom:86px;left:16px;right:20px;max-width:440px;font-size:1rem;line-height:1.4}
   .is3d .card.plain .cta{bottom:20px;left:16px;right:88px;gap:10px}
@@ -1044,6 +1045,21 @@ const CHAT_API = "https://loi-portfolio-chat.loitruong2612002.workers.dev";
     if (API) { askAI(text, l); } else { answer(match(text), text, l); }
   }
 
+  /* The AI server keeps its own, older notes about Loi. Send the current ones with each question. It reads only the first few hundred characters of a message, so notes stay short. */
+  const ABOUT = ['who','name','exp','job','intern','edu','research','doodlemood','coursework','skills','contact','location','cv','site'];
+  function notesFor(text, l){
+    const say = /[\u4e00-\u9fff]/.test(text) ? 'Traditional Chinese' : l === 'vi' ? 'Vietnamese' : 'English';
+    const out = ['[Notes from Loi, newer than any other notes you have. Phone in Taiwan: ' + CONTACT.phoneTaiwan + '. Phone in Vietnam: ' + CONTACT.phoneVietnam +
+      '. The source code of this website is not shared. DoodleMood is a student team project in the Generative AI course at CGU. Answer in ' + say + '.]'];
+    const e = match(text);
+    if (e && ABOUT.indexOf(e.id) > -1) {
+      let t = entryText(e, 'en').replace(/\[([^\]]*)\]\([^)]*\)/g, '$1').replace(/\*\*/g, '').replace(/\s*\n\s*/g, ' ');
+      if (t.length > 340) t = t.slice(0, 340).replace(/[^.]*$/, '');
+      out.push('[Note on ' + e.title.en + ': ' + t + ']');
+    }
+    return out.reduce((a, n) => a.concat([{ role:'user', content:n }, { role:'assistant', content:'OK.' }]), []);
+  }
+
   async function askAI(text, l){
     if (busy) return;
     busy = true; input.disabled = true;
@@ -1051,7 +1067,7 @@ const CHAT_API = "https://loi-portfolio-chat.loitruong2612002.workers.dev";
     const typing = addMsg('bot', '<span class="typing" aria-label="typing"><i></i><i></i><i></i></span>', true);
     const ctrl = new AbortController(); const timer = setTimeout(() => ctrl.abort(), 25000);
     try {
-      const msgs = hist.concat([{ role:'user', content:text }]).slice(-10);
+      const msgs = hist.slice(-4).concat(notesFor(text, l), [{ role:'user', content:text }]);
       const res = await fetch(API, { method:'POST', headers:{ 'Content-Type':'application/json' },
         body: JSON.stringify({ messages: msgs }), signal: ctrl.signal });
       if (!res.ok) throw new Error('http ' + res.status);
