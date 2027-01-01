@@ -5,10 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Truong Huu Loi 張友利 · Data Analyst</title>
 <meta name="description" content="Truong Huu Loi is a data analyst and AI master's student at Chang Gung University, looking for data analyst roles in Taiwan. SQL, Python, Power BI, ETL, machine learning and NLP.">
-<meta name="theme-color" content="#2b3fe0">
+<meta name="theme-color" content="#ffc928">
 <meta property="og:title" content="Truong Huu Loi · Data Analyst">
 <meta property="og:description" content="Turns data into direction. Data analyst and AI master's student, open to roles in Taiwan.">
 <meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23ffc928'/%3E%3Ccircle cx='16' cy='16' r='8' fill='%23fff' stroke='%2316163f' stroke-width='5'/%3E%3C/svg%3E">
+<script>
+/* use the 3D story only when the browser can draw it and the visitor has not asked for less motion */
+try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserver'in window&&CSS.supports('height','1svh')&&document.createElement('canvas').getContext('webgl2')){document.documentElement.classList.add('is3d');[['modulepreload','assets/loi3d.js'],['preload','assets/loi.glb','fetch']].forEach(function(a){var l=document.createElement('link');l.rel=a[0];l.href=a[1];if(a[2]){l.as=a[2];l.crossOrigin='anonymous'}document.head.appendChild(l)})}}catch(e){}
+</script>
 <style>
 /* Each section is a "line" with its own colour, like a transit map. Change the colours here. */
 :root{
@@ -55,22 +60,67 @@ ul,ol{list-style:none}
 .menu a[aria-current="true"]{background:var(--ink);color:#fff}
 .menu a[aria-current="true"]::before{background:var(--c)}
 
-/* ---------- Hero: scattered data settles into lines and arrives at the portrait ---------- */
-.hero{position:relative;overflow:hidden;background:var(--blue);color:#fff}
-.hero .wrap{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:clamp(28px,5vw,72px);align-items:center;padding-block:clamp(40px,5.4vw,68px) 186px}
-.route{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-.route path{fill:none;stroke-width:12;stroke-linejoin:round;stroke-linecap:round}
-.hero h1{font-weight:800;font-size:clamp(3.6rem,9.6vw,7.6rem);line-height:.9;letter-spacing:-.035em}
-.tagline{margin-top:.5rem;font-weight:600;font-size:clamp(1.6rem,3.7vw,2.7rem);line-height:1.15;letter-spacing:-.02em;color:var(--sun)}
-.lead{max-width:35rem;margin-top:1.5rem;font-size:1.25rem;line-height:1.55}
-.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:2rem}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 26px;border-radius:8px;border:2px solid transparent;font-weight:600;font-size:1.125rem;text-decoration:none;transition:background .2s,color .2s}
-.btn-main{background:var(--sun);color:var(--ink)}
-.btn-main:hover{background:#fff}
-.btn-line{border-color:#fff;color:#fff}
-.btn-line:hover{background:#fff;color:var(--blue-deep)}
-.station{justify-self:end;width:min(100%,372px);aspect-ratio:1;border-radius:50%;border:14px solid #fff;background:#fff;overflow:hidden}
-.station img{width:100%;height:100%;border-radius:50%;object-fit:cover;object-position:50% 58%}
+/* ---------- Opening story: a 3D Loi who turns as you scroll ---------- */
+/* plain version first: used without JavaScript, without 3D, or when motion is reduced */
+.fill,#loi,.hint{display:none}
+.scene{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr);gap:12px clamp(24px,5vw,72px);align-items:center;padding:clamp(36px,6vw,72px) max(var(--pad),calc((100vw - var(--max))/2));background:var(--bg)}
+.pair{font-weight:800;font-size:clamp(3.4rem,10vw,8rem);line-height:.9;letter-spacing:-.045em}
+.scene .still{grid-column:2;grid-row:1/7;width:100%;max-width:380px;height:auto;justify-self:center}
+.sec .still{width:100%;height:100%;object-fit:contain;object-position:50% 100%}
+.card{max-width:25rem;padding:20px 22px 22px;border-radius:14px;background:#fff}
+.card h3{font-size:1.4rem}
+.card p{margin-top:.45rem;line-height:1.5}
+.card .tagline+p{margin-top:.8rem}
+.card a{display:inline-flex;align-items:center;min-height:44px;margin-bottom:-10px;font-weight:600}
+.card.plain{padding:0;background:none}
+.card.pic img{width:100%;height:auto;margin-bottom:12px;border-radius:8px}
+.tagline{margin:0!important;font-weight:600;font-size:clamp(1.5rem,2.5vw,2.1rem);line-height:1.1!important;letter-spacing:-.02em}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:1.4rem}
+.me{width:190px;padding:10px 10px 6px;border-radius:6px;background:#fff;transform:rotate(5deg);text-align:center;font-weight:600;font-size:1rem;line-height:1.5}
+.me img{width:100%;height:auto;border-radius:3px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 26px;border-radius:8px;border:2px solid var(--ink);font-weight:600;font-size:1.125rem;text-decoration:none;transition:background .2s,color .2s}
+.btn-main{background:var(--ink);color:#fff}
+.btn-main:hover{background:var(--blue)}
+.is3d .cta .btn-line:not(:hover){background:var(--sun)}
+.btn-line:hover{background:var(--ink);color:#fff}
+.sticker{width:190px;height:auto;transform:rotate(6deg);overflow:visible}
+
+/* 3D version: the stage stays in place while five scenes pass through it */
+.is3d .story{height:calc(5*118svh)}
+.is3d .stage{position:sticky;top:var(--bar);height:calc(100svh - var(--bar));overflow:hidden;isolation:isolate;background:var(--sun)}
+.is3d .fill{display:block;position:absolute;inset:0;z-index:0;visibility:hidden}
+.is3d .fill:first-child{visibility:visible}
+.is3d #loi{display:block;position:absolute;inset:0;z-index:2;width:100%;height:100%;opacity:0;transition:opacity .4s}
+.ready3d #loi{opacity:1}
+.is3d .scene{display:block;position:static;padding:0;background:none;visibility:hidden;--wide:1400px;--col:calc((min(100vw,var(--wide) + 2*var(--pad)) - 2*var(--pad))*.315);--edge:max(var(--pad),calc((100vw - var(--wide))/2))}
+.is3d .scene.on{visibility:visible}
+.is3d .still{display:none}
+.is3d:not(.ready3d) .scene.on .still{display:block;position:absolute;z-index:2;top:0;left:50%;width:auto;max-width:none;height:100%;transform:translateX(-50%)}
+.is3d .pair{position:absolute;inset:0;z-index:1;font-size:calc(min(11.6vw,25svh,12rem)*var(--fs,1))}
+.is3d .pair span{position:absolute;top:13%;white-space:nowrap;opacity:var(--o,1);transform:translateX(calc(max(var(--d,0),0 - var(--d,0))*var(--x)))}
+.is3d .l{--x:-46vw;left:var(--edge)}
+.is3d .r{--x:46vw;right:var(--edge)}
+.is3d .card,.is3d .sticker,.is3d .me{position:absolute;z-index:3;width:var(--col);max-width:none;opacity:var(--o,1);transform:translateY(calc(var(--d,0)*-34vh))}
+.is3d .card{top:calc(13% + min(11.6vw,25svh,12rem) + 20px)}
+.is3d .card{left:var(--edge)}
+.is3d .flip .card{left:auto;right:var(--edge)}
+.is3d .me{top:calc(13% + min(11.6vw,25svh,12rem) + 30px);right:calc(var(--edge) + var(--col)*.14);width:min(210px,31svh);transform:rotate(calc(5deg + var(--d,0)*60deg)) scale(calc(.4 + .6*var(--o,1)))}
+.is3d .sticker,.is3d .me{will-change:transform,opacity}
+.is3d .sticker{top:calc(13% + min(11.6vw,25svh,12rem) + 34px);right:calc(var(--edge) + var(--col)*.16);width:min(232px,33svh);transform:rotate(calc(7deg + var(--d,0)*70deg)) scale(calc(.4 + .6*var(--o,1)))}
+.is3d .flip .sticker{right:auto;left:calc(var(--edge) + var(--col)*.14);transform:rotate(calc(-7deg + var(--d,0)*-70deg)) scale(calc(.4 + .6*var(--o,1)))}
+.is3d .card.pic img{max-height:17svh;object-fit:cover}
+.is3d .hint{display:flex;align-items:center;gap:10px;position:absolute;z-index:3;left:50%;bottom:14px;transform:translateX(-50%);font-weight:600;font-size:1rem;opacity:var(--o,1)}
+.hint i{width:12px;height:12px;border-radius:50%;background:var(--coral);animation:drop 1.5s ease-in-out infinite}
+@keyframes drop{0%,100%{transform:translateY(-5px)}50%{transform:translateY(6px)}}
+
+/* Contact: he comes back to say goodbye */
+#contact{position:relative;overflow:hidden}
+#contact .wrap{position:relative;z-index:2}
+.loi-contact{position:absolute;z-index:1;right:max(0px,calc((100vw - var(--max))/2 - 40px));bottom:0;width:min(38vw,470px);height:min(88%,520px)}
+.is3d .loi-contact #loi{z-index:0}
+#about .about-grid{grid-template-columns:minmax(0,.62fr) minmax(0,1.38fr);align-items:start}
+.photo img{width:100%;height:auto;border-radius:16px}
+.copy{margin-top:1.6rem;max-width:42rem}
 
 /* ---------- Facts a recruiter looks for first ---------- */
 .facts{background:var(--sun)}
@@ -147,8 +197,8 @@ h3{font-weight:800;letter-spacing:-.015em;line-height:1.15;font-size:1.6rem}
 
 /* Contact */
 #contact{background:var(--sun)}
-.big-email{display:inline-block;margin-top:clamp(24px,4vw,44px);font-weight:800;font-size:clamp(1.65rem,6vw,4.4rem);line-height:1.1;letter-spacing:-.035em;overflow-wrap:anywhere;text-decoration-thickness:.06em}
-.links{display:grid;grid-template-columns:repeat(5,auto);justify-content:space-between;gap:20px 32px;margin-top:clamp(28px,4vw,44px)}
+.big-email{display:inline-block;margin-top:clamp(24px,4vw,44px);font-weight:800;font-size:clamp(1.65rem,4.6vw,3.5rem);line-height:1.1;letter-spacing:-.035em;overflow-wrap:anywhere;text-decoration-thickness:.06em}
+.links{display:grid;grid-template-columns:repeat(3,auto);justify-content:start;gap:22px 56px;margin-top:clamp(28px,4vw,44px)}
 .links a{display:block;min-height:44px;font-weight:600;font-size:1.2rem}
 .links span{display:block;font-size:1rem}
 footer{background:var(--ink);color:#fff;font-size:1rem}
@@ -217,8 +267,6 @@ html.pv-lock{overflow:hidden}
 
 /* ---------- Smaller screens ---------- */
 @media (max-width:900px){
-  .hero .wrap{grid-template-columns:1fr;gap:36px;padding-block:44px 44px}
-  .station{width:clamp(210px,58vw,320px);border-width:10px}
   .facts dl{grid-template-columns:repeat(2,1fr)}
   .about-grid,.thesis,.case.final,.solo{grid-template-columns:1fr}
   .poster-wrap{max-width:420px}
@@ -230,6 +278,39 @@ html.pv-lock{overflow:hidden}
   .pv-body{display:block;overflow-y:auto;overscroll-behavior:contain}
   .pv-body>section{overflow:visible;padding:18px 18px 28px}
 }
+@media (max-width:900px){
+  .scene{grid-template-columns:1fr;padding-inline:var(--pad)}
+  .scene .still{grid-column:1;grid-row:auto;max-width:300px}
+  .is3d .scene{--col:calc(100vw - 2*var(--pad));--edge:var(--pad)}
+  .is3d .pair{font-size:min(15.4vw,13svh);text-align:center}
+  .is3d .pair span{position:relative;top:auto;display:inline-block}
+  .is3d .pair{top:clamp(10px,2.4svh,26px)}
+  .is3d .l,.is3d .r{left:auto;right:auto}
+  .is3d .card,.is3d .flip .card{top:auto;bottom:16px;left:16px;right:88px;width:auto;max-width:520px;padding:14px 16px 12px}
+  .is3d .card h3{font-size:1.2rem}
+  .is3d .card p{margin-top:.25rem;font-size:1rem;line-height:1.42}
+  .is3d .card a{margin-bottom:-8px}
+  .is3d .card.pic{display:grid;grid-template-columns:1fr;right:88px}
+  .is3d .card.pic img{display:none}
+  .is3d:not(.ready3d) .scene.on .still{top:5%;height:81.5%}
+  .links{gap:20px 20px!important}
+  .is3d .card.plain{display:contents}
+  .is3d .card.plain>*{position:absolute;z-index:3;margin:0!important;opacity:var(--o,1);transform:translateY(calc(var(--d,0)*-34vh))}
+  .is3d .card.plain .tagline{top:calc(min(15.4vw,13svh) + clamp(14px,3svh,32px));left:16px;right:16px;text-align:center}
+  .is3d .card.plain .lead{bottom:86px;left:16px;right:20px;max-width:440px;font-size:1rem;line-height:1.4}
+  .is3d .card.plain .cta{bottom:20px;left:16px;right:88px;gap:10px}
+  .is3d .cta .btn{padding:0 18px}
+  .is3d .scene .rest{display:none}
+  .is3d .hint{bottom:138px;left:16px;transform:none}
+  .is3d .me{width:clamp(84px,23vw,140px);top:calc(min(15.4vw,13svh) + 6.6svh);right:12px;padding:6px 6px 3px;font-size:.8rem}
+  .is3d .sticker,.is3d .flip .sticker{width:clamp(106px,30vw,166px);top:calc(min(15.4vw,13svh) + 2.8svh)}
+  .is3d .sticker{right:8px}
+  .is3d .flip .sticker{left:8px}
+  #about .about-grid{grid-template-columns:1fr}
+  .photo{max-width:320px}
+  .loi-contact{position:relative;right:auto;width:100%;height:330px;margin-top:8px}
+  #contact{padding-bottom:0}
+}
 @media (max-width:760px){
   :root{--bar:56px}
   body{font-size:1.0625rem}
@@ -239,7 +320,7 @@ html.pv-lock{overflow:hidden}
   .menu a{gap:4px;padding:0 5px;font-size:.85rem;letter-spacing:-.01em}
   .menu a::before{width:10px;height:10px;border-width:3px;flex:none}
   .links a{font-size:1.02rem;overflow-wrap:anywhere}
-  .lead,.intro{font-size:1.125rem}
+  .intro{font-size:1.125rem}
   .facts dd{font-size:1.1rem}
   .stops{--x:10px}
   .stop{grid-template-columns:1fr;padding:0 0 36px 50px}
@@ -257,7 +338,7 @@ html.pv-lock{overflow:hidden}
 }
 @media (max-width:360px){.menu a{padding:0 5px;font-size:.84rem}.menu a::before{display:none}.links{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
-@media print{.bar,.chat-fab,.chat-panel,.skip,.viewer,.route{display:none!important}.sec,.hero,.facts,footer{background:#fff!important;color:#000!important}.hero .wrap{padding-bottom:24px}.tagline,.say{color:#000}}
+@media print{.bar,.chat-fab,.chat-panel,.skip,.viewer,.viewer,#loi{display:none!important}.sec,.scene,.facts,footer{background:#fff!important;color:#000!important}.say{color:#000}}
 </style>
 </head>
 <body>
@@ -278,19 +359,67 @@ html.pv-lock{overflow:hidden}
 </header>
 
 <main id="main">
-  <section class="hero" id="top" aria-label="Introduction">
-    <svg class="route" id="route" aria-hidden="true" focusable="false"></svg>
-    <div class="wrap">
-      <div>
-        <h1>hi, i’m loi</h1>
-        <p class="tagline">turns data into direction</p>
-        <p class="lead">I'm Truong Huu Loi (<span lang="zh-Hant">張友利</span>), a data analyst with process-analytics experience at JAPFA Comfeed Vietnam, now studying for a master's in Artificial Intelligence at Chang Gung University in Taiwan. I build clear reports, reliable data pipelines and practical improvements for teams.</p>
-        <div class="cta">
-          <a class="btn btn-main" id="heroEmail" href="#contact">Email me</a>
-          <a class="btn btn-line" href="#work">See my work</a>
+  <section class="story" id="top" aria-label="Introduction">
+    <div class="stage" id="stage">
+      <div class="fill" style="background:var(--sun)"></div><div class="fill" style="background:#8fb4ff"></div><div class="fill" style="background:var(--coral)"></div><div class="fill" style="background:var(--mint)"></div><div class="fill" style="background:var(--sun)"></div>
+      <canvas id="loi" aria-hidden="true"></canvas>
+
+      <div class="scene on" style="--bg:var(--sun)">
+        <h1 class="pair"><span class="l">hi, i’m</span> <span class="r">loi</span></h1>
+        <img class="still" src="assets/loi-0.webp" width="760" height="900" alt="3D cartoon of Loi with parted dark hair, a navy T-shirt and a coral backpack, waving hello">
+        <div class="card plain">
+          <p class="tagline">turns data into direction</p>
+          <p class="lead">I'm Truong Huu Loi (<span lang="zh-Hant">張友利</span>), a data analyst and AI master's student in Taiwan. <span class="rest">I build clear reports, reliable data pipelines and practical improvements for teams.</span></p>
+          <div class="cta"><a class="btn btn-main" id="heroEmail" href="#contact">Email me</a><a class="btn btn-line" href="#work">See my work</a></div>
         </div>
+        <figure class="me"><img src="assets/loi-photo.webp" width="380" height="424" alt="Truong Huu Loi smiling in front of a river at sunset"><figcaption>the real me</figcaption></figure>
+        <p class="hint" aria-hidden="true"><i></i><span>Scroll<span class="rest"> to spin me around</span></span></p>
       </div>
-      <div class="station" id="station"><img src="assets/portrait.jpg" alt="Truong Huu Loi smiling in front of a river and city skyline at sunset" width="760" height="950"></div>
+
+      <div class="scene flip" style="--bg:#8fb4ff">
+        <h2 class="pair"><span class="l">clean</span> <span class="r">data</span></h2>
+        <img class="still" src="assets/loi-1.webp" width="760" height="900" loading="lazy" alt="3D Loi holding a small bar chart on his open hand">
+        <div class="card">
+          <h3>Process data analyst</h3>
+          <p>At JAPFA Comfeed Vietnam I analyse workflow logs, monitor data quality and build SQL and Python reports.</p>
+          <a href="#experience">See my route so far</a>
+        </div>
+        <img class="sticker" src="assets/sticker-clean.webp" width="520" height="520" alt="">
+      </div>
+
+      <div class="scene" style="--bg:var(--coral)">
+        <h2 class="pair"><span class="l">ask</span> <span class="r">why</span></h2>
+        <img class="still" src="assets/loi-2.webp" width="760" height="900" loading="lazy" alt="3D Loi wearing round glasses and holding a magnifying glass">
+        <div class="card">
+          <h3>Thesis research</h3>
+          <p>How do U.S. Federal Reserve decisions relate to VND interest and exchange rates? I looked at it with machine learning and NLP.</p>
+          <a href="#work">Read about the paper</a>
+        </div>
+        <img class="sticker" src="assets/sticker-rate.webp" width="520" height="520" alt="">
+      </div>
+
+      <div class="scene flip" style="--bg:var(--mint);--fs:.88">
+        <h2 class="pair"><span class="l">doodle</span> <span class="r">mood</span></h2>
+        <img class="still" src="assets/loi-3.webp" width="760" height="900" loading="lazy" alt="3D Loi in a graduation cap, holding a giant pencil">
+        <div class="card pic">
+          <img src="assets/doodle-pair.webp" width="480" height="236" loading="lazy" alt="A hand-drawn fruit beside the image that AI made from it">
+          <h3>DoodleMood</h3>
+          <p>My team's Generative AI project at Chang Gung University: draw a feeling, and AI turns it into an image.</p>
+          <a href="assets/Team09-poster-full.jpg" data-view-project>Open the poster and project</a>
+        </div>
+        <img class="sticker" src="assets/sticker-draw.webp" width="520" height="520" alt="">
+      </div>
+
+      <div class="scene" style="--bg:var(--sun)">
+        <h2 class="pair"><span class="l">next</span> <span class="r">stop</span></h2>
+        <img class="still" src="assets/loi-4.webp" width="760" height="900" loading="lazy" alt="3D Loi jumping with both arms in the air">
+        <div class="card">
+          <h3>A data analyst role in Taiwan</h3>
+          <p>If your team is hiring, I would love to hear about it.</p>
+          <a href="#contact">Get in touch</a>
+        </div>
+        <img class="sticker" src="assets/sticker-aboard.webp" width="520" height="520" alt="">
+      </div>
     </div>
   </section>
 
@@ -307,12 +436,13 @@ html.pv-lock{overflow:hidden}
     <div class="wrap">
       <h2 id="about-h">About me</h2>
       <div class="about-grid">
-        <p class="say">I like work where data quality, clear modelling and a good dashboard come together to help people decide faster.</p>
+        <figure class="photo"><img src="assets/portrait.jpg" alt="Truong Huu Loi smiling in front of a river and city skyline at sunset" width="760" height="950" loading="lazy"></figure>
+        <div><p class="say">I like work where data quality, clear modelling and a good dashboard come together to help people decide faster.</p>
         <div class="copy">
           <p>Thank you for visiting my site. I'm Loi, a Process Data Analyst at JAPFA Comfeed Vietnam, where I analyse workflow logs, monitor data quality and turn trends into practical improvement proposals.</p>
           <p>I studied Data Science at Ho Chi Minh City University of Industry, and my thesis used machine learning and NLP to look at how FOMC decisions relate to Vietnam's interest and exchange rates. I'm now an international master's student in the Artificial Intelligence program at Chang Gung University (CGU) in Taiwan.</p>
           <p>Right now I'm looking for data analyst roles in Taiwan, and I'm happy to talk about analytics, AI or research.</p>
-        </div>
+        </div></div>
       </div>
     </div>
   </section>
@@ -395,7 +525,6 @@ html.pv-lock{overflow:hidden}
           <text x="206" y="272">VND exchange rates</text>
         </svg>
       </article>
-      <p class="more">Code for this site and my other projects is on <a href="https://github.com/codeloi" target="_blank" rel="noopener">my GitHub profile</a>.</p>
     </div>
   </section>
 
@@ -406,7 +535,7 @@ html.pv-lock{overflow:hidden}
 
       <article class="case final">
         <div class="poster-wrap">
-          <figure class="poster"><a class="poster-open" href="assets/Team09-poster-full.jpg" data-view-project aria-label="Open the DoodleMood poster and project"><img src="assets/Team09-poster-preview.jpg" width="900" height="1274" loading="lazy" alt="Team 09 DoodleMood poster: a messy doodle turned into a stormy sea, then a calm sunset after a slow redraw, with the design concept statement, a five-step storyboard, the annotated UX/UI and the app structure."></a></figure>
+          <figure class="poster"><a class="poster-open" href="assets/Team09-poster-full.jpg" data-view-project aria-label="Open the DoodleMood poster and project"><img src="assets/Team09-poster-preview.webp" width="900" height="1274" loading="lazy" alt="Team 09 DoodleMood poster: a messy doodle turned into a stormy sea, then a calm sunset after a slow redraw, with the design concept statement, a five-step storyboard, the annotated UX/UI and the app structure."></a></figure>
         </div>
         <div>
           <p class="kind">Final project, Team 09</p>
@@ -418,7 +547,6 @@ html.pv-lock{overflow:hidden}
           <ul class="mini-links">
             <li><a class="main" href="assets/Team09-poster-full.jpg" data-view-project>View poster and project</a></li>
             <li><a href="https://drive.google.com/file/d/1GXYX0ysOBiqY2mixEobTOq-L2LmMx_Uy/view" target="_blank" rel="noopener">Watch the demo video</a></li>
-            <li><a href="https://github.com/jonathantanuwijaya/DoodleMood" target="_blank" rel="noopener">Source code on GitHub</a></li>
           </ul>
           <p class="tags">Built with SDXL, ControlNet and a web UI</p>
         </div>
@@ -428,11 +556,9 @@ html.pv-lock{overflow:hidden}
         <article class="case">
           <p class="kind">HW#1, personal website</p>
           <h3>This portfolio, built with generative AI</h3>
-          <p>I used generative AI as a planning and coding partner for this site. With it I wrote an AI interaction log of four key prompts and my own revisions, and a 300&ndash;500-word reflection on where AI helped and where human judgment was needed. The first version was redesigned in December 2026 and again in January 2027.</p>
+          <p>I used generative AI as a planning and coding partner for this site. With it I wrote an AI interaction log of four key prompts and my own revisions, and a 300&ndash;500-word reflection on where AI helped and where human judgment was needed. The first version was redesigned in December 2026 and again in January 2027, when the 3D character was added.</p>
           <ul class="mini-links">
-            <li><a href="https://github.com/codeloi/truong-huu-loi-portfolio" target="_blank" rel="noopener">Website source</a></li>
-            <li><a href="https://github.com/codeloi/truong-huu-loi-portfolio/blob/main/AI-INTERACTION-LOG.md" target="_blank" rel="noopener">AI interaction log (first version)</a></li>
-            <li><a href="https://github.com/codeloi/truong-huu-loi-portfolio/blob/main/reflection.pdf" target="_blank" rel="noopener">Reflection (PDF)</a></li>
+            <li><a href="hw1.html">Read my AI log and reflection</a></li>
           </ul>
         </article>
         <article class="case">
@@ -463,6 +589,7 @@ html.pv-lock{overflow:hidden}
       <a class="big-email" id="bigEmail" href="#contact">Email</a>
       <div class="links" id="links"></div>
     </div>
+    <div class="loi-contact" id="loiContact" aria-hidden="true"><img class="still" src="assets/loi-hi.webp" width="760" height="800" loading="lazy" alt=""></div>
   </section>
 </main>
 
@@ -483,11 +610,10 @@ html.pv-lock{overflow:hidden}
       <p class="kind">Final project, Team 09</p>
       <p class="pv-lead">Doodle a feeling that is hard to name, and see it as an image you can reflect on.</p>
       <ul class="mini-links">
-        <li><a class="main" href="https://slackness-retaining-comprised.ngrok-free.dev/" target="_blank" rel="noopener">Try the live demo</a></li>
-        <li><a href="https://drive.google.com/file/d/1GXYX0ysOBiqY2mixEobTOq-L2LmMx_Uy/view" target="_blank" rel="noopener">Watch the demo video</a></li>
-        <li><a href="https://github.com/jonathantanuwijaya/DoodleMood" target="_blank" rel="noopener">Source code</a></li>
+        <li><a class="main" href="https://drive.google.com/file/d/1GXYX0ysOBiqY2mixEobTOq-L2LmMx_Uy/view" target="_blank" rel="noopener">Watch the demo video</a></li>
+        <li><a href="https://slackness-retaining-comprised.ngrok-free.dev/" target="_blank" rel="noopener">Try the live demo</a></li>
       </ul>
-      <p class="pv-note">The demo runs from our own computer, so it opens only while we have it switched on. The video and the screens below show the same app.</p>
+      <p class="pv-note">The live demo runs from our own computer, so it opens only while we have it switched on. The video and the screens below show the same app.</p>
       <figure><img data-src="assets/doodlemood-home.jpg" width="1200" height="750" alt="DoodleMood home screen: Turn the feeling you can't explain into something you can see, with a Start with a doodle button."><figcaption><b>Home.</b> No account needed.</figcaption></figure>
       <figure><img data-src="assets/doodlemood-canvas.jpg" width="1200" height="750" alt="DoodleMood canvas with purple, coral and green lines and a yellow circle, four colors, Save PNG and Create my image."><figcaption><b>Canvas.</b> Draw, pick one of four mood colors, save a PNG or tap &ldquo;Create my image&rdquo;.</figcaption></figure>
       <figure><img data-src="assets/doodlemood-result.jpg" width="883" height="885" alt="DoodleMood result screen: a coral doodle of a round fruit with a stem beside the AI image, which shows a round green leaf, then the question Where in the image would you like to be standing? with an optional note."><figcaption><b>AI image.</b> The doodle and the generated image side by side, one optional question and a private note. This one took 3.11 seconds. The outline matches, but our fruit became a leaf, so accuracy is what we are improving.</figcaption></figure>
@@ -560,8 +686,7 @@ const CONTACT = {
   phoneTaiwan: "+886 965 486 214",
   phoneVietnam: "+84 778 103 692",
   linkedin: "https://www.linkedin.com/in/truonghuuloiforwork/",
-  github: "https://github.com/codeloi",
-  source: "https://github.com/codeloi/truong-huu-loi-portfolio"
+  github: "https://github.com/codeloi"
 };
 /* Chat AI: paste your Cloudflare Worker URL here to enable free-form AI chat. Leave empty to use the built-in notes only. */
 const CHAT_API = "https://loi-portfolio-chat.loitruong2612002.workers.dev";
@@ -572,8 +697,7 @@ const CHAT_API = "https://loi-portfolio-chat.loitruong2612002.workers.dev";
     CONTACT.phoneTaiwan && ['Phone (Taiwan)', 'tel:' + CONTACT.phoneTaiwan.replace(/\s+/g,''), CONTACT.phoneTaiwan.replace('+886 ', '0')],
     CONTACT.phoneVietnam && ['Phone (Vietnam)', 'tel:' + CONTACT.phoneVietnam.replace(/\s+/g,''), CONTACT.phoneVietnam],
     CONTACT.linkedin && ['LinkedIn', CONTACT.linkedin, tail(CONTACT.linkedin).replace('linkedin.com/in/', '')],
-    CONTACT.github && ['GitHub', CONTACT.github, tail(CONTACT.github).replace('github.com/', '')],
-    CONTACT.source && ['This website', CONTACT.source, 'Source code']
+    CONTACT.github && ['GitHub', CONTACT.github, tail(CONTACT.github).replace('github.com/', '')]
   ].filter(Boolean);
   const box = document.getElementById('links');
   items.forEach(([label, href, text]) => {
@@ -589,65 +713,6 @@ const CHAT_API = "https://loi-portfolio-chat.loitruong2612002.workers.dev";
     const hero = document.getElementById('heroEmail');
     if (hero) hero.href = 'mailto:' + CONTACT.email;
   }
-})();
-
-/* ---------- Hero picture: scattered data points settle into lines that arrive at the portrait ---------- */
-(function(){
-  const svg = document.getElementById('route'), hero = document.querySelector('.hero'), ring = document.getElementById('station');
-  if (!svg || !hero || !ring) return;
-  const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const NS = 'http://www.w3.org/2000/svg', COLORS = ['#ffc928', '#ff7a66', '#5fe3b5'];
-  const add = (tag, attrs) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); svg.appendChild(e); return e; };
-  let played = false, lastW = 0, lastH = 0;
-
-  function draw(){
-    const H = hero.getBoundingClientRect(), p = ring.getBoundingClientRect();
-    const w = Math.round(H.width), h = Math.round(H.height);
-    if (w === lastW && h === lastH) return;
-    lastW = w; lastH = h;
-    const cx = p.left - H.left + p.width / 2, cy = p.top - H.top + p.height / 2, R = p.width / 2;
-    const wide = w > 900, gap = wide ? 26 : 22;
-    svg.setAttribute('viewBox', '0 0 ' + w + ' ' + h);
-    svg.replaceChildren();
-    let seed = 7;                                     /* fixed seed: the same picture on every visit */
-    const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
-    const animate = !still && !played;
-    const end = wide ? Math.max(260, w * 0.36) : Math.max(70, cx - R) * 0.62;   /* where the scatter has become a line */
-
-    COLORS.forEach((c, i) => {
-      const y = wide ? h - 122 + i * gap : cy + (i - 1) * gap;
-      let d;
-      if (wide) {
-        const yMid = h - 122 + gap, bend = cx - (yMid - cy) + (i - 1) * gap * 0.414;
-        d = 'M' + end + ' ' + y + 'H' + bend.toFixed(1) + 'L' + (bend + (y - cy)).toFixed(1) + ' ' + cy.toFixed(1);
-      } else { d = 'M' + end.toFixed(1) + ' ' + y.toFixed(1) + 'H' + cx.toFixed(1); }
-      const line = add('path', { d: d, stroke: c });
-      if (animate) {
-        const L = line.getTotalLength();
-        line.style.strokeDasharray = L; line.style.strokeDashoffset = L;
-        line.animate([{ strokeDashoffset: L }, { strokeDashoffset: 0 }], { duration: 1300, delay: 450 + i * 120, easing: 'cubic-bezier(.6,0,.2,1)', fill: 'forwards' });
-      }
-      const n = wide ? 34 : 16, room = wide ? 62 : 74;
-      for (let k = 0; k < n; k++) {
-        const t = (k + rnd() * 0.8) / n, x = t * end, loose = Math.pow(1 - t, 1.15);
-        const off = (rnd() + rnd() - 1) * room * 1.5 * loose;
-        let cyd = y + off;
-        if (wide) cyd = Math.min(h - 12, Math.max(h - 176, cyd));
-        const dot = add('circle', { cx: x.toFixed(1), cy: cyd.toFixed(1), r: (wide ? 5.5 : 4.5) + rnd() * 1.5, fill: c });
-        if (animate) {
-          const dx = (rnd() - 0.5) * 120, dy = (rnd() - 0.5) * (wide ? 130 : 110);
-          dot.animate([{ transform: 'translate(' + dx + 'px,' + dy + 'px)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 1100, delay: t * 350, easing: 'cubic-bezier(.3,0,.2,1)', fill: 'backwards' });
-        }
-      }
-    });
-    if (wide && w - cx - R > 46) {                    /* one line leaves the portrait: the direction */
-      add('path', { d: 'M' + cx + ' ' + cy + 'H' + (w + 20), stroke: COLORS[0] });
-    }
-    played = true;
-  }
-  const run = () => requestAnimationFrame(draw);
-  if (document.fonts && document.fonts.ready) Promise.race([document.fonts.ready, new Promise(r => setTimeout(r, 800))]).then(run); else run();
-  if ('ResizeObserver' in window) new ResizeObserver(() => { if (played) run(); }).observe(hero);
 })();
 
 /* ---------- Menu: mark the section you are reading ---------- */
@@ -769,8 +834,8 @@ const CHAT_API = "https://loi-portfolio-chat.loitruong2612002.workers.dev";
     next:['coursework','research','contact'] },
   { id:'coursework', tags:['coursework','course','generative ai course','generative ai class','hw1','hw 1','homework','assignment','assignments','exercise','exercise 4','yolo','car detection','school work','bai tap','mon hoc','bai tap ve nha'],
     title:{en:'Generative AI coursework',vi:'Bài tập môn Generative AI'},
-    en:"For the **Generative AI course (T1151.A3454)** at CGU, Loi's work is: **HW#1**, this portfolio website with an AI interaction log and a short reflection ([source](https://github.com/codeloi/truong-huu-loi-portfolio)); **Exercise 4**, a car-detection model trained with Ultralytics YOLO in Google Colab; and the team project **DoodleMood** ([code](https://github.com/jonathantanuwijaya/DoodleMood)). Details are in the Coursework section of this page.",
-    vi:"Trong môn **Generative AI (T1151.A3454)** tại CGU, Lợi đã làm: **HW#1**, website portfolio này cùng nhật ký tương tác với AI và bài phản ánh ngắn ([mã nguồn](https://github.com/codeloi/truong-huu-loi-portfolio)); **Exercise 4**, mô hình nhận diện xe huấn luyện bằng Ultralytics YOLO trên Google Colab; và dự án nhóm **DoodleMood** ([mã nguồn](https://github.com/jonathantanuwijaya/DoodleMood)). Chi tiết ở mục Coursework của trang này.",
+    en:"For the **Generative AI course (T1151.A3454)** at CGU, Loi's work is: **HW#1**, this portfolio website with an AI interaction log and a short reflection; **Exercise 4**, a car-detection model trained with Ultralytics YOLO in Google Colab; and the team project **DoodleMood**. Details are in the Coursework section of this page.",
+    vi:"Trong môn **Generative AI (T1151.A3454)** tại CGU, Lợi đã làm: **HW#1**, website portfolio này cùng nhật ký tương tác với AI và bài phản ánh ngắn; **Exercise 4**, mô hình nhận diện xe huấn luyện bằng Ultralytics YOLO trên Google Colab; và dự án nhóm **DoodleMood**. Chi tiết ở mục Coursework của trang này.",
     next:['doodlemood','research','contact'] },
   { id:'skills', tags:['skill','skills','tools','tool','tech stack','technology','ky nang','cong cu','biet gi','lam duoc gi voi du lieu','what can loi do'],
     title:{en:'Skills and tools',vi:'Kỹ năng và công cụ'},
@@ -790,8 +855,8 @@ const CHAT_API = "https://loi-portfolio-chat.loitruong2612002.workers.dev";
     vi:"Trang này không có CV tải về. Phần timeline ở trên có kinh nghiệm và học vấn, và LinkedIn của Lợi có thêm chi tiết. Bạn dùng liên kết liên hệ để xin bản CV nhé.", next:['contact'] },
   { id:'site', tags:['website','this site','this website','built','made','how was this made','source code','repo','repository','trang web','web nay','ai tao ra','lam bang gi','duoc lam'],
     title:{en:'How this site was made',vi:'Trang này được làm thế nào'},
-    en:"A single static page (HTML, CSS and a little JavaScript) hosted on GitHub Pages. It was designed and revised together with generative AI, with Loi reviewing and correcting the content. [Source code](https://github.com/codeloi/truong-huu-loi-portfolio)",
-    vi:"Một trang tĩnh duy nhất (HTML, CSS và chút JavaScript) chạy trên GitHub Pages. Trang được thiết kế và chỉnh sửa cùng AI tạo sinh, còn Lợi kiểm tra và sửa nội dung. [Mã nguồn](https://github.com/codeloi/truong-huu-loi-portfolio)", next:['genai','git'] },
+    en:"A static page (HTML, CSS and JavaScript) hosted on GitHub Pages, with a 3D cartoon of Loi drawn in the browser with Three.js. It was designed and revised together with generative AI, with Loi reviewing and correcting the content. The source code is not shared on this page.",
+    vi:"Một trang tĩnh (HTML, CSS và JavaScript) chạy trên GitHub Pages, có nhân vật 3D của Lợi vẽ ngay trong trình duyệt bằng Three.js. Trang được thiết kế và chỉnh sửa cùng AI tạo sinh, còn Lợi kiểm tra và sửa nội dung. Mã nguồn không được chia sẻ trên trang này.", next:['genai','git'] },
   { id:'bot', tags:['who are you','are you ai','are you real','are you human','chatbot','bot','ban la ai','ban la bot','ban la chatgpt','ban co phai ai','ai that khong','gpt','are you chatgpt'],
     title:{en:'About this assistant',vi:'Về trợ lý này'},
     en:"I'm the assistant built into this portfolio. I'm **not a live AI model**: I match your question against notes prepared in advance about Loi and about study topics. For anything outside them, please use the contact links.",
@@ -975,6 +1040,7 @@ const CHAT_API = "https://loi-portfolio-chat.loitruong2612002.workers.dev";
       if (!res.ok) throw new Error('http ' + res.status);
       const data = await res.json();
       if (!data || typeof data.reply !== 'string' || !data.reply) throw new Error('empty');
+      data.reply = data.reply.replace(/\[([^\]]*)\]\([^)]*huu-loi-portfolio[^)]*\)/g, '$1').replace(/https?:\/\/github\.com\/\S*huu-loi-portfolio\S*/g, '');
       typing.remove(); addMsg('bot', fmt(data.reply), true);
       hist.push({ role:'user', content:text }, { role:'assistant', content:data.reply });
       if (hist.length > 10) hist.splice(0, hist.length - 10);
@@ -1010,5 +1076,6 @@ const CHAT_API = "https://loi-portfolio-chat.loitruong2612002.workers.dev";
   applyLang();
 })();
 </script>
+<script type="module" src="assets/loi3d.js"></script>
 </body>
 </html>

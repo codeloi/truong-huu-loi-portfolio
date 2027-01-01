@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HW#1: AI log and reflection · Truong Huu Loi</title>
+<meta name="description" content="How Truong Huu Loi planned and built the first version of his portfolio with generative AI: four key prompts, his own revisions and a short reflection.">
+<meta name="theme-color" content="#5fe3b5">
+<style>
+@font-face{font-family:"Barlow";font-weight:400;font-display:swap;src:url(assets/fonts/barlow-vietnamese-400-normal.woff2) format("woff2");unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB}
+@font-face{font-family:"Barlow";font-weight:400;font-display:swap;src:url(assets/fonts/barlow-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Barlow";font-weight:600;font-display:swap;src:url(assets/fonts/barlow-vietnamese-600-normal.woff2) format("woff2");unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB}
+@font-face{font-family:"Barlow";font-weight:600;font-display:swap;src:url(assets/fonts/barlow-latin-600-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Barlow";font-weight:800;font-display:swap;src:url(assets/fonts/barlow-latin-800-normal.woff2) format("woff2")}
+@font-face{font-family:"Barlow";font-weight:800;font-display:swap;src:url(assets/fonts/barlow-vietnamese-800-normal.woff2) format("woff2");unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB}
+@font-face{font-family:"Noto TC Name";font-weight:400;font-display:swap;src:url(assets/fonts/noto-sans-tc-regular.woff2) format("woff2");unicode-range:U+4E00-9FFF}
+@font-face{font-family:"Noto TC Name";font-weight:600 800;font-display:swap;src:url(assets/fonts/noto-sans-tc-bold.woff2) format("woff2");unicode-range:U+4E00-9FFF}
+:root{--ink:#16163f;--font:"Barlow","Noto TC Name",system-ui,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:#fff;font:400 1.125rem/1.65 var(--font)}
+header{background:#5fe3b5;padding:24px 20px 44px}
+.w{max-width:46rem;margin:0 auto}
+main{padding:40px 20px 72px}
+a{color:inherit;font-weight:600;text-underline-offset:.2em;text-decoration-thickness:2px}
+header a{display:inline-flex;align-items:center;min-height:44px}
+h1{margin:18px 0 0;font-weight:800;font-size:clamp(2.3rem,7vw,3.9rem);line-height:1;letter-spacing:-.03em}
+header p{margin:14px 0 0;font-size:1.25rem;line-height:1.5}
+h2{margin:48px 0 0;font-weight:800;font-size:2rem;line-height:1.1;letter-spacing:-.02em}
+main>.w>h2:first-child{margin-top:0}
+ol{margin:22px 0 0;padding:0;list-style:none;counter-reset:n}
+li{position:relative;padding:0 0 28px 56px;counter-increment:n}
+li::before{content:counter(n);position:absolute;left:0;top:-3px;width:36px;height:36px;border-radius:50%;background:var(--ink);color:#fff;font-weight:800;text-align:center;line-height:36px}
+h3{margin:0;font-weight:800;font-size:1.35rem;line-height:1.25}
+p{margin:.8rem 0 0}
+b{font-weight:600}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px;border-radius:4px}
+</style>
+</head>
+<body>
+<header><div class="w"><a href="index.html#coursework">Back to my portfolio</a><h1>AI log and reflection</h1><p>HW#1, T1151.A3454 Generative AI. These notes describe the first version of this website. It has been redesigned since.</p></div></header>
+<main><div class="w">
+<h2>Four key prompts</h2>
+<ol><li><h3>Understand the brief</h3><p><b>Prompt:</b> “Extract the required sections, technical constraints, and evidence of human judgment from this portfolio website assignment.”</p><p><b>Selected output:</b> The site needs About, Education/Experience, Projects/Research/Interests, and Contact/Links; it must be responsive, include a visual element, and be publicly accessible. The submission also needs an AI log and a 300–500-word reflection.</p><p><b>Iteration note:</b> I turned these requirements into the page structure and a final pre-submission checklist.</p></li><li><h3>Turn the CV into website content</h3><p><b>Prompt:</b> “Use my CV to write concise portfolio copy for a data analyst. Keep achievements accurate and explain the research project clearly.”</p><p><b>Selected output:</b> The copy emphasizes process analysis, SQL/Python/Power BI, data quality, ETL, KPI dashboards, and the FOMC/VND machine-learning and NLP research.</p><p><b>Iteration note:</b> I shortened the wording for a two-minute scan and added my current CGU study status.</p></li><li><h3>Design direction</h3><p><b>Prompt:</b> “Design a distinctive, accessible portfolio for a data/process analyst with a calm editorial style, responsive layout, and one meaningful data visual.”</p><p><b>Selected output:</b> A cream/ink/lime palette, oversized typography, timeline layout, and an upward trend-line visual.</p><p><b>Iteration note:</b> I chose a CSS/SVG visual instead of an uncredited stock image and added visible focus-friendly navigation and responsive breakpoints.</p></li><li><h3>Review and debug</h3><p><b>Prompt:</b> “Review the generated page for broken links, responsiveness, privacy, accessibility, and assignment compliance.”</p><p><b>Selected output:</b> The required sections were present; email and phone links were made functional; the page was checked for mobile stacking and public-facing personal information.</p><p><b>Human judgment:</b> I retained only CV facts, avoided inventing employers or achievements, used CGU without guessing its full name, and kept the Chinese name editable pending confirmation.</p></li></ol>
+<h2>Reflection</h2>
+<p>I used generative AI as a collaborator for both the planning and implementation of my portfolio website. I first asked AI to interpret the assignment and convert it into practical requirements: four clear sections, responsive behavior, a meaningful visual element, a public-facing contact area, an AI interaction log, and a reflection. This helped me focus on the experience of a professor, employer, or collaborator who should understand my background within about two minutes.</p>
+<p>I then provided my CV and asked AI to turn it into concise portfolio copy. The result accurately highlighted my work as a Process Data Analyst at JAPFA Comfeed Vietnam, my Data Engineer internship at ESTEC Vietnam, and my Data Science education at Ho Chi Minh City University of Industry. It also helped explain my research project about FOMC decisions, VND interest rates, and exchange rates using machine learning and natural language processing. I added that I am currently studying at CGU, because this was current information that was not included in the older CV.</p>
+<p>AI was especially useful for generating a visual direction and a first implementation quickly. It proposed an editorial layout with a calm cream background, dark text, a lime accent, oversized headings, a timeline, and an analytical trend graphic. I chose a CSS/SVG graph rather than a stock image so the visual would be lightweight, original, and connected to my field. I also asked AI to review the page for mobile behavior, link functionality, accessibility, privacy, and assignment compliance.</p>
+<p>I did not accept the output blindly. I shortened several paragraphs so the site would be easier to scan, kept only claims supported by my CV, and used “CGU” without guessing its full institutional name. I also kept the Chinese-name spelling easy to revise because it should be confirmed rather than invented. I checked that the navigation anchors, email link, and phone link matched the visible content and that the layout changes to a single-column structure on small screens.</p>
+<p>This process taught me that AI is strong at generating alternatives, structure, and implementation speed, but human judgment is necessary for accuracy, privacy, tone, and prioritization. The best result came from treating AI output as a draft: I supplied constraints, inspected the claims and interaction details, and made decisions based on my actual experience and the assignment audience.</p>
+</div></main>
+</body>
+</html>
